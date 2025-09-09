@@ -591,48 +591,6 @@ export default function AIProPage() {
                     </div>
                   </div>
 
-                  {/* Real-time Error Stats */}
-                  <div className="mt-6 grid grid-cols-2 gap-4">
-                    <div className="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg border border-red-200">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-red-800">25</div>
-                          <div className="text-sm text-red-600">Critical Issues</div>
-                        </div>
-                        <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-4 rounded-lg border border-orange-200">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-orange-800">35</div>
-                          <div className="text-sm text-orange-600">High Priority</div>
-                        </div>
-                        <div className="w-3 h-3 bg-orange-500 rounded-full animate-pulse delay-100"></div>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-blue-800">30</div>
-                          <div className="text-sm text-blue-600">Medium Issues</div>
-                        </div>
-                        <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse delay-200"></div>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-bold text-green-800">10</div>
-                          <div className="text-sm text-green-600">Low Priority</div>
-                        </div>
-                        <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse delay-300"></div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
