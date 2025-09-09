@@ -1,6 +1,6 @@
 import React from 'react';
 import Header from "@/components/Header";
-import { FileText } from "lucide-react";
+import { FileText, Triangle, Bot, BarChart3 } from "lucide-react";
 
 export default function AIProPage() {
   return (
@@ -68,6 +68,49 @@ export default function AIProPage() {
                 <div className="flex items-center">
                   <div className="w-3 h-3 bg-green-500 rounded-full mr-2 animate-pulse"></div>
                   <span className="text-green-600 font-medium">Live</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Analysis Results Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+              {/* Header */}
+              <div className="flex items-center mb-6">
+                <Triangle className="w-8 h-8 text-green-600 mr-3" />
+                <h2 className="text-2xl font-bold text-black">AI Analysis Results</h2>
+              </div>
+
+              {/* Analysis Items */}
+              <div className="space-y-4">
+                <div className="bg-white rounded-xl p-4 border border-gray-200 flex items-center">
+                  <BarChart3 className="w-6 h-6 text-blue-600 mr-3" />
+                  <span className="text-gray-700">📊 Performance baseline established - monitoring for anomalies</span>
+                </div>
+                
+                <div className="bg-white rounded-xl p-4 border border-gray-200 flex items-center">
+                  <BarChart3 className="w-6 h-6 text-blue-600 mr-3" />
+                  <span className="text-gray-700">📊 Performance baseline established - monitoring for anomalies</span>
+                </div>
+                
+                <div className="bg-white rounded-xl p-4 border border-gray-200 flex items-center">
+                  <Bot className="w-6 h-6 text-purple-600 mr-3" />
+                  <span className="text-gray-700">🤖 AI monitoring system active - analyzing system behavior patterns</span>
+                </div>
+                
+                <div className="bg-white rounded-xl p-4 border border-gray-200 flex items-center">
+                  <Bot className="w-6 h-6 text-purple-600 mr-3" />
+                  <span className="text-gray-700">🤖 AI monitoring system active - analyzing system behavior patterns</span>
+                </div>
+                
+                <div className="bg-white rounded-xl p-4 border border-gray-200 flex items-center">
+                  <Bot className="w-6 h-6 text-purple-600 mr-3" />
+                  <span className="text-gray-700">🤖 AI monitoring system active - analyzing system behavior patterns</span>
                 </div>
               </div>
             </div>
