@@ -132,8 +132,9 @@ export default function AIProPage() {
   };
 
   const handleSimulateFailure = () => {
-    setSimulateFailure(true);
-    runPipeline();
+    setPipelineRunning(false);
+    setCurrentStage(Math.floor(Math.random() * pipelineStages.length)); // Random failure stage
+    setPipelineStatus('failed');
   };
 
   const getCurrentTime = () => {
