@@ -103,8 +103,6 @@ export default function AIProPage() {
   ]);
   
   const [currentFindingIndex, setCurrentFindingIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [charIndex, setCharIndex] = useState(0);
   const [analysisComplete, setAnalysisComplete] = useState(false);
   const [chartAnimated, setChartAnimated] = useState(false);
 
@@ -536,40 +534,25 @@ export default function AIProPage() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Typewriter Animation Effects
+  // Line-by-Line Animation Effects
   useEffect(() => {
     if (currentFindingIndex >= aiFindings.length) {
       setAnalysisComplete(true);
       return;
     }
 
-    const currentText = aiFindings[currentFindingIndex].text;
-    
-    if (charIndex < currentText.length) {
-      const timer = setTimeout(() => {
-        setDisplayedText(prev => prev + currentText[charIndex]);
-        setCharIndex(prev => prev + 1);
-      }, 50); // Typing speed - 50ms per character
+    // Show complete line immediately, then move to next after delay
+    const nextTimer = setTimeout(() => {
+      setCurrentFindingIndex(prev => prev + 1);
+    }, 1200); // Pause before next finding
 
-      return () => clearTimeout(timer);
-    } else {
-      // Current finding complete, move to next after delay
-      const nextTimer = setTimeout(() => {
-        setCurrentFindingIndex(prev => prev + 1);
-        setDisplayedText('');
-        setCharIndex(0);
-      }, 1500); // Pause before next finding
-
-      return () => clearTimeout(nextTimer);
-    }
-  }, [currentFindingIndex, charIndex, aiFindings]);
+    return () => clearTimeout(nextTimer);
+  }, [currentFindingIndex, aiFindings]);
 
   // Auto-start animation
   useEffect(() => {
     const startTimer = setTimeout(() => {
       setCurrentFindingIndex(0);
-      setDisplayedText('');
-      setCharIndex(0);
     }, 2000); // Start after 2 seconds
 
     return () => clearTimeout(startTimer);
@@ -704,16 +687,7 @@ export default function AIProPage() {
                       </div>
                       <div className="flex-1 min-h-[20px]">
                         <p className="text-gray-600 text-sm leading-relaxed">
-                          {currentFindingIndex === index ? (
-                            <>
-                              {displayedText}
-                              <span className="animate-pulse ml-1 text-blue-500 font-bold">|</span>
-                            </>
-                          ) : currentFindingIndex > index ? (
-                            finding.text
-                          ) : (
-                            ""
-                          )}
+                          {currentFindingIndex >= index ? finding.text : ""}
                         </p>
                         {finding.severity && currentFindingIndex > index && (
                           <div className="flex items-center mt-2">
