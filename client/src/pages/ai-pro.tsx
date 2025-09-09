@@ -418,6 +418,26 @@ export default function AIProPage() {
                 <p className="text-lg text-gray-600">Pipeline automation with intelligent monitoring</p>
               </div>
 
+              {/* Progress Bar */}
+              {pipelineRunning && (
+                <div className="mb-8">
+                  <div className="text-center mb-4">
+                    <div className="text-sm font-medium text-gray-700 mb-2">Pipeline Progress</div>
+                    <div className="w-full max-w-2xl mx-auto bg-gray-200 rounded-full h-3 relative overflow-hidden">
+                      <div 
+                        className="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-1000 relative"
+                        style={{ width: `${((currentStage + 1) / pipelineStages.length) * 100}%` }}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30 animate-pulse"></div>
+                      </div>
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">
+                      Step {currentStage + 1} of {pipelineStages.length}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Pipeline Stages */}
               <div className="flex items-center justify-center mb-12 space-x-8">
                 {pipelineStages.map((stage, index) => {
@@ -430,46 +450,75 @@ export default function AIProPage() {
                     <div key={stage.name} className="flex items-center">
                       {/* Stage Box */}
                       <div className={`
-                        bg-white rounded-2xl p-6 border-2 transition-all duration-500 min-w-[140px]
-                        ${isActive ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}
-                        ${isCompleted ? 'border-green-500 bg-green-50' : ''}
-                        ${isFailed ? 'border-red-500 bg-red-50' : ''}
+                        bg-white rounded-2xl p-6 border-2 transition-all duration-500 min-w-[140px] relative overflow-hidden
+                        ${isActive ? 'border-blue-500 bg-blue-50 shadow-lg shadow-blue-200 animate-glow' : 'border-gray-200'}
+                        ${isCompleted ? 'border-green-500 bg-green-50 shadow-lg shadow-green-200' : ''}
+                        ${isFailed ? 'border-red-500 bg-red-50 shadow-lg shadow-red-200 animate-shake-glow' : ''}
                       `}>
-                        <div className="text-center">
+                        {/* Glowing Background Effect */}
+                        {isActive && (
+                          <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 via-blue-500/10 to-blue-400/20 animate-pulse"></div>
+                        )}
+                        {isFailed && (
+                          <div className="absolute inset-0 bg-gradient-to-r from-red-400/30 via-red-500/20 to-red-400/30 animate-pulse"></div>
+                        )}
+                        
+                        <div className="text-center relative z-10">
                           <IconComponent className={`
-                            w-8 h-8 mx-auto mb-3 transition-colors duration-500
-                            ${isActive ? 'text-blue-600 animate-pulse' : ''}
-                            ${isCompleted ? 'text-green-600' : ''}
-                            ${isFailed ? 'text-red-600' : stage.color}
+                            w-8 h-8 mx-auto mb-3 transition-all duration-500
+                            ${isActive ? 'text-blue-600 animate-spin-slow' : ''}
+                            ${isCompleted ? 'text-green-600 animate-bounce-once' : ''}
+                            ${isFailed ? 'text-red-600 animate-shake' : stage.color}
+                            ${stage.name === 'Deploy' && isActive ? 'animate-float' : ''}
+                            ${stage.name === 'Build' && isActive ? 'animate-spin' : ''}
                           `} />
                           <div className="font-semibold text-gray-800 mb-1">{stage.name}</div>
                           <div className="text-sm text-gray-600">{stage.subtitle}</div>
                           
-                          {/* Status Indicator */}
+                          {/* Enhanced Status Indicators */}
                           {isActive && (
-                            <div className="mt-2">
-                              <div className="w-2 h-2 bg-blue-500 rounded-full mx-auto animate-pulse"></div>
+                            <div className="mt-2 flex justify-center">
+                              <div className="flex space-x-1">
+                                <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                                <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse delay-100"></div>
+                                <div className="w-2 h-2 bg-blue-300 rounded-full animate-pulse delay-200"></div>
+                              </div>
                             </div>
                           )}
                           {isCompleted && !isFailed && (
                             <div className="mt-2">
-                              <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                              <CheckCircle className="w-4 h-4 text-green-500 mx-auto animate-bounce-once" />
                             </div>
                           )}
                           {isFailed && (
                             <div className="mt-2">
-                              <AlertTriangle className="w-4 h-4 text-red-500 mx-auto" />
+                              <AlertTriangle className="w-4 h-4 text-red-500 mx-auto animate-pulse" />
                             </div>
                           )}
                         </div>
+
+                        {/* Sparkle Effects for Active Stage */}
+                        {isActive && (
+                          <>
+                            <div className="absolute top-2 right-2 w-1 h-1 bg-blue-400 rounded-full animate-ping"></div>
+                            <div className="absolute bottom-2 left-2 w-1 h-1 bg-blue-300 rounded-full animate-ping delay-300"></div>
+                          </>
+                        )}
                       </div>
                       
-                      {/* Arrow */}
+                      {/* Enhanced Arrow with Animation */}
                       {index < pipelineStages.length - 1 && (
-                        <ArrowRight className={`
-                          w-6 h-6 mx-4 transition-colors duration-500
-                          ${currentStage > index ? 'text-green-500' : 'text-gray-400'}
-                        `} />
+                        <div className="relative">
+                          <ArrowRight className={`
+                            w-6 h-6 mx-4 transition-all duration-500
+                            ${currentStage > index ? 'text-green-500 animate-pulse' : 'text-gray-400'}
+                            ${pipelineRunning && currentStage === index ? 'animate-bounce' : ''}
+                          `} />
+                          {/* Flowing Line Effect */}
+                          {pipelineRunning && currentStage === index && (
+                            <div className="absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-blue-400 to-transparent animate-flow"></div>
+                          )}
+                        </div>
                       )}
                     </div>
                   );
