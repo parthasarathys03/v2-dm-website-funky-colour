@@ -1187,6 +1187,107 @@ export default function AIProPage() {
         </div>
       </section>
 
+      {/* Value We Bring Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                  <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h2 className="text-4xl font-bold text-gray-800">Value We Bring</h2>
+              </div>
+              <p className="text-xl text-gray-600 max-w-4xl mx-auto">Measurable improvements in efficiency, cost savings, and operational excellence for your production environment.</p>
+            </div>
+
+            {/* Value Propositions Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              
+              {/* Efficiency Gains */}
+              <div className="bg-green-50 rounded-3xl p-8 border border-green-100">
+                <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                  <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M12 13a1 1 0 100 2h5a1 1 0 001-1V9a1 1 0 10-2 0v2.586l-4.293-4.293a1 1 0 00-1.414 0L8 9.586 3.707 5.293a1 1 0 00-1.414 1.414l5 5a1 1 0 001.414 0L11 9.414 14.586 13H12z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Efficiency Gains</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">Achieve up to 40% faster incident resolution through intelligent AI-driven triage systems, automated root cause analysis, and smart response workflows that eliminate manual investigation time and streamline remediation processes.</p>
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-green-600 mb-1">40%</div>
+                  <div className="text-gray-700 font-medium">Faster Resolution</div>
+                </div>
+              </div>
+
+              {/* Cost Savings */}
+              <div className="bg-blue-50 rounded-3xl p-8 border border-blue-100">
+                <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                  <svg className="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Cost Savings</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">Significantly reduce operational costs by minimizing support headcount requirements while maintaining comprehensive 24×7 coverage through intelligent automation, predictive maintenance, and self-healing systems that handle routine issues without human intervention.</p>
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-blue-600 mb-1">24×7</div>
+                  <div className="text-gray-700 font-medium">Coverage</div>
+                </div>
+              </div>
+
+              {/* Risk Reduction */}
+              <div className="bg-purple-50 rounded-3xl p-8 border border-purple-100">
+                <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                  <svg className="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Risk Reduction</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">Minimize operational risks through automated compliance monitoring, real-time security guardrails, and continuous regulatory adherence checks specifically designed for BFSI and high-security environments with stringent audit requirements.</p>
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-purple-600 mb-1">100%</div>
+                  <div className="text-gray-700 font-medium">Compliance</div>
+                </div>
+              </div>
+
+              {/* Scalability */}
+              <div className="bg-orange-50 rounded-3xl p-8 border border-orange-100">
+                <div className="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mb-6">
+                  <svg className="w-8 h-8 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Scalability</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">Enable seamless growth with rapid onboarding capabilities for new systems, applications, and infrastructure components. Our platform supports zero-downtime scaling operations, ensuring business continuity during expansion phases and system upgrades.</p>
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-orange-600 mb-1">Zero</div>
+                  <div className="text-gray-700 font-medium">Downtime</div>
+                </div>
+              </div>
+
+              {/* Customer Satisfaction */}
+              <div className="bg-pink-50 rounded-3xl p-8 border border-pink-100 md:col-span-2 lg:col-span-1">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mb-6">
+                  <svg className="w-8 h-8 text-pink-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">Customer Satisfaction</h3>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">Drive exceptional customer satisfaction through improved system reliability, faster service restoration, and proactive issue prevention. Our clients report significantly higher customer satisfaction scores due to enhanced service quality and reduced disruptions.</p>
+                <div className="text-center">
+                  <div className="text-4xl font-bold text-pink-600 mb-1">95%</div>
+                  <div className="text-gray-700 font-medium">Satisfaction Score</div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       <style>{`
         @keyframes slideInLeft {
           from {
