@@ -231,58 +231,183 @@ export default function AIProPage() {
         </div>
       </section>
 
-      {/* AI Analysis Results Section */}
-      <section className="py-16 bg-white">
+      {/* AI Analysis Results and Error Severity Distribution Section */}
+      <section className="py-8 bg-white">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
-              {/* Header */}
-              <div className="flex items-center mb-6">
-                <Triangle className="w-8 h-8 text-green-600 mr-3" />
-                <h2 className="text-2xl font-bold text-black">AI Analysis Results</h2>
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              
+              {/* AI Analysis Results */}
+              <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                <div className="flex items-center mb-6">
+                  <div className="w-6 h-6 bg-green-100 rounded flex items-center justify-center mr-3">
+                    <svg className="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800">AI Analysis Results</h3>
+                  <div className="w-3 h-3 bg-blue-500 rounded-full ml-2"></div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="flex items-start">
+                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
+                  </div>
+                  
+                  <div className="flex items-start">
+                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
+                  </div>
+                  
+                  <div className="flex items-start">
+                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
+                  </div>
+                  
+                  <div className="flex items-start">
+                    <div className="w-5 h-5 bg-purple-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                      <svg className="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">AI monitoring system active - analyzing system behavior patterns</p>
+                  </div>
+                  
+                  <div className="flex items-start">
+                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Analysis Items */}
-              <div className="space-y-4">
-                {analysisResults.map((result, index) => {
-                  const IconComponent = result.icon;
-                  return (
-                    <div 
-                      key={result.id}
-                      className={`bg-white rounded-xl p-4 border border-gray-200 flex items-center transition-all duration-500 transform ${
-                        index === 0 ? `${newAnalysisAnimation} scale-100` : 'scale-100'
-                      }`}
-                      style={{
-                        animation: index === 0 ? 'slideInRight 0.5s ease-out' : 'none'
-                      }}
-                    >
-                      <IconComponent className={`w-6 h-6 ${result.color} mr-3 animate-pulse`} />
-                      <span className="text-gray-700">{result.emoji} {result.message}</span>
+              {/* Error Severity Distribution */}
+              <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                <div className="flex items-center mb-6">
+                  <div className="w-6 h-6 bg-blue-100 rounded flex items-center justify-center mr-3">
+                    <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800">Error Severity Distribution</h3>
+                </div>
+                
+                {/* Donut Chart */}
+                <div className="flex flex-col items-center">
+                  <div className="w-48 h-48 mb-6 relative">
+                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                      {/* Background circle */}
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="35"
+                        fill="none"
+                        stroke="#f3f4f6"
+                        strokeWidth="10"
+                      />
+                      
+                      {/* Critical - Red - 25% */}
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="35"
+                        fill="none"
+                        stroke="#ef4444"
+                        strokeWidth="10"
+                        strokeDasharray="54.9 219.6"
+                        strokeDashoffset="0"
+                        className="transition-all duration-300"
+                      />
+                      
+                      {/* High - Orange - 30% */}
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="35"
+                        fill="none"
+                        stroke="#f97316"
+                        strokeWidth="10"
+                        strokeDasharray="65.9 219.6"
+                        strokeDashoffset="-54.9"
+                        className="transition-all duration-300"
+                      />
+                      
+                      {/* Medium - Blue - 35% */}
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="35"
+                        fill="none"
+                        stroke="#3b82f6"
+                        strokeWidth="10"
+                        strokeDasharray="76.9 219.6"
+                        strokeDashoffset="-120.8"
+                        className="transition-all duration-300"
+                      />
+                      
+                      {/* Low - Green - 10% */}
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="35"
+                        fill="none"
+                        stroke="#22c55e"
+                        strokeWidth="10"
+                        strokeDasharray="21.9 219.6"
+                        strokeDashoffset="-197.7"
+                        className="transition-all duration-300"
+                      />
+                    </svg>
+                  </div>
+                  
+                  {/* Legend */}
+                  <div className="flex flex-wrap justify-center gap-4">
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                      <span className="text-sm text-gray-600">Critical</span>
                     </div>
-                  );
-                })}
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
+                      <span className="text-sm text-gray-600">High</span>
+                    </div>
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                      <span className="text-sm text-gray-600">Medium</span>
+                    </div>
+                    <div className="flex items-center">
+                      <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                      <span className="text-sm text-gray-600">Low</span>
+                    </div>
+                  </div>
+                </div>
               </div>
+
             </div>
           </div>
         </div>
       </section>
 
-      {/* Error Severity Distribution Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
-              {/* Header */}
-              <div className="flex items-center mb-8">
-                <PieChart className="w-8 h-8 text-purple-600 mr-3" />
-                <h2 className="text-2xl font-bold text-black">Error Severity Distribution</h2>
-              </div>
-
-              {/* Chart Container */}
-              <div className="bg-white rounded-2xl p-6 border border-gray-200">
-                <div className="h-96 w-full flex items-center justify-center">
-                  <div className="relative w-80 h-80">
-                    {/* CSS Donut Chart */}
+      {/* KPI Metrics Section */}
                     <div className="donut-chart">
                       <div 
                         className="slice critical cursor-pointer hover:opacity-80 transition-opacity"
