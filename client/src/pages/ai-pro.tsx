@@ -36,6 +36,60 @@ export default function AIProPage() {
   const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
 
+  // AI Analysis Typewriter Animation States
+  const [aiFindings] = useState([
+    {
+      text: "🔍 Anomaly detected: CPU utilization spike 89% at 2:47 PM - investigating root cause...",
+      iconBg: "bg-red-100",
+      iconColor: "text-red-600",
+      iconPath: "M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z",
+      severity: "CRITICAL",
+      severityColor: "bg-red-100 text-red-800",
+      impact: "Performance Degradation"
+    },
+    {
+      text: "🛠️ Memory leak identified in payment processing module - automatic cleanup initiated",
+      iconBg: "bg-yellow-100",
+      iconColor: "text-yellow-600",
+      iconPath: "M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z",
+      severity: "HIGH",
+      severityColor: "bg-yellow-100 text-yellow-800",
+      impact: "Transaction Delays"
+    },
+    {
+      text: "✅ Database connection pool optimized - response time improved by 34%",
+      iconBg: "bg-green-100",
+      iconColor: "text-green-600",
+      iconPath: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+      severity: "RESOLVED",
+      severityColor: "bg-green-100 text-green-800",
+      impact: "Performance Improvement"
+    },
+    {
+      text: "🔐 Security scan completed - 0 vulnerabilities found, all systems secure",
+      iconBg: "bg-blue-100",
+      iconColor: "text-blue-600",
+      iconPath: "M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z",
+      severity: "INFO",
+      severityColor: "bg-blue-100 text-blue-800",
+      impact: "Security Compliance"
+    },
+    {
+      text: "📊 Pattern analysis complete - identified optimal scaling triggers for peak hours",
+      iconBg: "bg-purple-100",
+      iconColor: "text-purple-600",
+      iconPath: "M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884zM18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z",
+      severity: "OPTIMIZATION",
+      severityColor: "bg-purple-100 text-purple-800",
+      impact: "Cost Reduction"
+    }
+  ]);
+  
+  const [currentFindingIndex, setCurrentFindingIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState('');
+  const [charIndex, setCharIndex] = useState(0);
+  const [analysisComplete, setAnalysisComplete] = useState(false);
+
   const workflowData = [
     { month: 'Jan', value: 120, height: '60%' },
     { month: 'Feb', value: 135, height: '67.5%' },
@@ -136,6 +190,45 @@ export default function AIProPage() {
       setChartsLoaded(true);
     }, 500);
     return () => clearTimeout(timer);
+  }, []);
+
+  // Typewriter Animation Effects
+  useEffect(() => {
+    if (currentFindingIndex >= aiFindings.length) {
+      setAnalysisComplete(true);
+      return;
+    }
+
+    const currentText = aiFindings[currentFindingIndex].text;
+    
+    if (charIndex < currentText.length) {
+      const timer = setTimeout(() => {
+        setDisplayedText(prev => prev + currentText[charIndex]);
+        setCharIndex(prev => prev + 1);
+      }, 50); // Typing speed - 50ms per character
+
+      return () => clearTimeout(timer);
+    } else {
+      // Current finding complete, move to next after delay
+      const nextTimer = setTimeout(() => {
+        setCurrentFindingIndex(prev => prev + 1);
+        setDisplayedText('');
+        setCharIndex(0);
+      }, 1500); // Pause before next finding
+
+      return () => clearTimeout(nextTimer);
+    }
+  }, [currentFindingIndex, charIndex, aiFindings]);
+
+  // Auto-start animation
+  useEffect(() => {
+    const startTimer = setTimeout(() => {
+      setCurrentFindingIndex(0);
+      setDisplayedText('');
+      setCharIndex(0);
+    }, 2000); // Start after 2 seconds
+
+    return () => clearTimeout(startTimer);
   }, []);
 
   const runPipeline = () => {
@@ -246,58 +339,73 @@ export default function AIProPage() {
                     </svg>
                   </div>
                   <h3 className="text-xl font-bold text-gray-800">AI Analysis Results</h3>
-                  <div className="w-3 h-3 bg-blue-500 rounded-full ml-2"></div>
+                  <div className="w-3 h-3 bg-blue-500 rounded-full ml-2 animate-pulse"></div>
                 </div>
                 
-                <div className="space-y-4">
-                  <div className="flex items-start">
-                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
-                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
-                      </svg>
+                <div className="space-y-4 min-h-[280px]">
+                  {aiFindings.map((finding, index) => (
+                    <div 
+                      key={index}
+                      className={`flex items-start transition-all duration-500 ${
+                        currentFindingIndex >= index ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                      }`}
+                      style={{
+                        transitionDelay: `${index * 200}ms`
+                      }}
+                    >
+                      <div className={`w-5 h-5 ${finding.iconBg} rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0`}>
+                        <svg className={`w-3 h-3 ${finding.iconColor}`} fill="currentColor" viewBox="0 0 20 20">
+                          <path d={finding.iconPath} />
+                        </svg>
+                      </div>
+                      <div className="flex-1 min-h-[20px]">
+                        <p className="text-gray-600 text-sm leading-relaxed">
+                          {currentFindingIndex === index ? (
+                            <>
+                              {displayedText}
+                              <span className="animate-pulse ml-1 text-blue-500 font-bold">|</span>
+                            </>
+                          ) : currentFindingIndex > index ? (
+                            finding.text
+                          ) : (
+                            ""
+                          )}
+                        </p>
+                        {finding.severity && currentFindingIndex > index && (
+                          <div className="flex items-center mt-2">
+                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${finding.severityColor}`}>
+                              {finding.severity}
+                            </span>
+                            {finding.impact && (
+                              <span className="ml-2 text-xs text-gray-500">
+                                Impact: {finding.impact}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
-                  </div>
+                  ))}
                   
-                  <div className="flex items-start">
-                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
-                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
-                      </svg>
+                  {/* Analyzing Status */}
+                  {currentFindingIndex < aiFindings.length && (
+                    <div className="flex items-center justify-center py-4">
+                      <div className="flex items-center space-x-2 text-blue-600">
+                        <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                        <span className="text-sm font-medium">Analyzing system patterns...</span>
+                      </div>
                     </div>
-                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
-                  </div>
+                  )}
                   
-                  <div className="flex items-start">
-                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
-                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
-                      </svg>
+                  {/* Analysis Complete Status */}
+                  {currentFindingIndex >= aiFindings.length && analysisComplete && (
+                    <div className="flex items-center justify-center py-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="flex items-center space-x-2 text-green-600">
+                        <CheckCircle className="w-5 h-5" />
+                        <span className="text-sm font-medium">Analysis Complete - {aiFindings.length} findings identified</span>
+                      </div>
                     </div>
-                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <div className="w-5 h-5 bg-purple-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                      <svg className="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <p className="text-gray-600 text-sm leading-relaxed">AI monitoring system active - analyzing system behavior patterns</p>
-                  </div>
-                  
-                  <div className="flex items-start">
-                    <div className="w-5 h-5 bg-blue-100 rounded flex items-center justify-center mr-3 mt-1 flex-shrink-0">
-                      <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
-                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
-                      </svg>
-                    </div>
-                    <p className="text-gray-600 text-sm leading-relaxed">Performance baseline established - monitoring for anomalies</p>
-                  </div>
+                  )}
                 </div>
               </div>
 
