@@ -1,0 +1,48 @@
+Modernize Legacy ETL into a Cloud-Native Data Platform
+Migrate Pentaho, Informatica, Talend, and more into Databricks, Snowflake, or BigQuery — rebuilt with dbt, PySpark, and modern orchestration.
+
+💡 What We Do
+
+We deliver an end-to-end modernization solution that transforms your legacy ETL landscape into a cloud-native, governed, and AI-ready data platform.
+
+Our accelerators automate Pentaho/Kettle KTRs, Informatica mappings, Talend jobs, Oracle ETL, and Hadoop pipelines into PySpark and SQL models, then refactor them into dbt projects and orchestrated workflows.
+
+The result? Faster pipelines, governed transformations, and future-ready architecture.
+
+⚙️ How It Works
+	1.	Discovery & Assessment
+	•	Scan and catalog legacy ETL jobs, dependencies, and dataflows.
+	2.	Automated Parsing & Translation
+	•	Convert ETL logic into PySpark/SQL for Databricks, Snowflake, BigQuery, or Synapse.
+	3.	Refactoring into dbt & Modern Frameworks
+	•	Push SQL-based transformations into dbt projects (modular, testable, version-controlled).
+	•	Complex dataflow logic remains in PySpark.
+	•	Business logic and data models migrate to dbt for maintainability.
+	4.	Deployment & Orchestration
+	•	Orchestrate pipelines with Airflow, Dagster, or Databricks Workflows.
+	•	Add observability and quality checks (Great Expectations, Soda, Monte Carlo).
+	•	Implement CI/CD and governance (GitHub Actions, Terraform, RBAC).
+	5.	Validation & Cutover
+	•	Side-by-side row-level checks, performance benchmarks, and migration certification.
+
+🛠️ Toolstack We Support
+	•	Legacy ETL Sources: Pentaho/Kettle, Informatica, Talend, Oracle Warehouse Builder, Hadoop ETL
+	•	Modern Cloud Targets: Databricks, Snowflake, Google BigQuery, Azure Synapse, AWS Glue
+	•	Transformation Layer: PySpark + dbt
+	•	Orchestration: Airflow, Dagster, Databricks Workflows
+	•	Data Quality & Observability: Great Expectations, Soda, Monte Carlo
+	•	Infra & Governance: Kubernetes, Terraform, Helm, RBAC, CI/CD
+
+🚀 Value We Bring
+	•	Speed: 50–70% faster migration vs. manual rewrites
+	•	Maintainability: dbt-based transformations with testing, lineage, and documentation baked in
+	•	Accuracy: Automated test harnesses for 1:1 data parity validation
+	•	Efficiency: Retire legacy licenses, reduce infra overhead, adopt cloud elasticity
+	•	Future-Proofing: Pipelines ready for real-time analytics and AI
+	•	Compliance-Ready: Audit logging, RBAC, and governance by design
+
+📊 Why Customers Choose Us
+	•	Proven Accelerators: Refined across BFSI, Healthcare, and Semiconductor workloads
+	•	Modern Practices: dbt, orchestration, CI/CD, and observability baked into the migration
+	•	Cloud Expertise: Decade+ delivery across Databricks, Snowflake, and BigQuery
+	•	End-to-End Partner: From assessment → automated conversion → dbt refactor → validation → production cutover

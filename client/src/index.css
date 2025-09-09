@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Decision Minds Brand Colors */
+  --dm-primary: hsl(200, 91%, 30%);
+  --dm-primary-foreground: hsl(0, 0%, 100%);
+  --dm-secondary: hsl(17, 82%, 54%);
+  --dm-secondary-foreground: hsl(0, 0%, 100%);
+  --dm-accent: hsl(240, 9%, 96%);
+  --dm-accent-foreground: hsl(210, 25%, 8%);
+  
+  /* Base colors */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(210, 25%, 7.8431%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(210, 25%, 7.8431%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 25%, 7.8431%);
+  --primary: hsl(200, 91%, 30%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(17, 82%, 54%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 9%, 96%);
+  --muted-foreground: hsl(210, 25%, 7.8431%);
+  --accent: hsl(240, 9%, 96%);
+  --accent-foreground: hsl(210, 25%, 7.8431%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --ring: hsl(17, 82%, 54%);
+  --chart-1: hsl(17, 82%, 54%);
+  --chart-2: hsl(159.7826, 100%, 36.0784%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(210, 25%, 7.8431%);
+  --sidebar-primary: hsl(17, 82%, 54%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(240, 9%, 96%);
+  --sidebar-accent-foreground: hsl(210, 25%, 7.8431%);
+  --sidebar-border: hsl(214, 32%, 91%);
+  --sidebar-ring: hsl(17, 82%, 54%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(210, 100%, 6%);
+  --foreground: hsl(0, 0%, 91.1765%);
+  --card: hsl(210, 50%, 10%);
+  --card-foreground: hsl(0, 0%, 85.0980%);
+  --popover: hsl(210, 100%, 6%);
+  --popover-foreground: hsl(0, 0%, 91.1765%);
+  --primary: hsl(17, 82%, 54%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(200, 91%, 30%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(210, 50%, 15%);
+  --muted-foreground: hsl(215, 15%, 65%);
+  --accent: hsl(210, 50%, 15%);
+  --accent-foreground: hsl(199, 100%, 46%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(210, 50%, 20%);
+  --input: hsl(210, 50%, 20%);
+  --ring: hsl(17, 82%, 54%);
+  --sidebar: hsl(210, 50%, 10%);
+  --sidebar-foreground: hsl(0, 0%, 85.0980%);
+  --sidebar-primary: hsl(17, 82%, 54%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(210, 50%, 15%);
+  --sidebar-accent-foreground: hsl(17, 82%, 54%);
+  --sidebar-border: hsl(210, 50%, 20%);
+  --sidebar-ring: hsl(17, 82%, 54%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .dm-gradient-hero {
+    background: linear-gradient(135deg, var(--dm-primary) 0%, hsl(200, 91%, 25%) 100%);
+  }
+  
+  .dm-gradient-solutions {
+    background: linear-gradient(135deg, var(--dm-primary) 0%, hsl(200, 91%, 25%) 100%);
+  }
+  
+  .dm-card-hover {
+    @apply transition-all duration-300 ease-in-out transform hover:-translate-y-2 hover:shadow-xl;
+  }
+  
+  .dm-backdrop-blur {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  /* Dashboard Animation Enhancements */
+  @keyframes dataFlow {
+    0% { transform: translateX(-100%); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+  
+  @keyframes chartPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  
+  .animate-data-flow {
+    animation: dataFlow 3s infinite;
+  }
+  
+  .animate-chart-pulse {
+    animation: chartPulse 2s infinite;
+  }
+}

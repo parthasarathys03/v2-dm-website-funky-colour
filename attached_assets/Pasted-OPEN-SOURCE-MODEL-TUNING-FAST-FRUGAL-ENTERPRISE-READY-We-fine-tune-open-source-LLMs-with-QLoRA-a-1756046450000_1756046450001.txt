@@ -1,0 +1,58 @@
+OPEN-SOURCE MODEL TUNING, FAST, FRUGAL, ENTERPRISE READY
+
+We fine-tune open-source LLMs with QLoRA and Unsloth so you get smaller GPUs, lower cost, and higher task accuracy. Security first. Outcomes over hype.
+
+Highlights
+* QLoRA 4-bit and 8-bit
+* Unsloth training speedups
+* Instruction tuning, preference tuning, and RAG alignment
+* On-prem or private VPC
+* Evaluation harness, safety guardrails, and drift watch
+
+What you get
+* Smaller GPU bills. QLoRA shrinks memory footprint so you train and serve on modest cards.
+* Domain lift. Models shaped to your data, tasks, and tone.
+* Real evaluations. Task-based golden sets and regression dashboards. Score it before you ship it.
+
+Our stance
+We prefer boring reliability over flashy experiments. We tune with discipline, lock security, and prove results with tight evals. If a bigger model is not needed, we will tell you. If your data needs cleaning, we will tell you that too.
+
+Proof points
+* 30 to 70% reduction in inference cost with QLoRA paths
+* 2 to 5x faster fine-tuning with Unsloth-style optimizations
+* 95% or better task stability across weekly releases
+* 0 trust leaks is the only acceptable number
+
+How it works
+	1.	Scope. Pick use cases, metrics, latency, safety, and success criteria.
+	2.	Prep. Curate, clean, and tag data for instruction, preference, and RAG.
+	3.	Tune. QLoRA adapters with Unsloth efficiencies. Stable seeds and versioned runs.
+	4.	Prove. Golden sets, red teaming, toxicity and PII checks, plus drift monitoring.
+
+Security and Ops
+* Run inside your VPC or fully offline. No data leaves your boundary.
+* Clear MLOps. Artifacts in a registry, reproducible builds, roll forward and roll back.
+* Integrations that stick. APIs and SDKs for apps, BI, RAG, and agents.
+
+Models we tune
+* Llama 3.1 family
+* Mistral and Mixtral
+* Qwen
+* Phi-3
+* Code-first small LMs
+* DeepSeek-style instruct variants
+
+Tuning styles
+* Instruction tuning. Task prompts, policy shaping, safe completion patterns.
+* Preference tuning. DPO or KTO on curated pairs for tone, brevity, and compliance.
+* RAG alignment. Retriever quality, chunking, and answer style tuned together.
+
+FAQ
+Do we need big GPUs?
+Not always. QLoRA lets us train adapters on modest cards and still hit strong task performance. We size to your data and latency targets.
+
+Can you run fully offline?
+Yes. Air-gapped builds are supported with images and scripts you can reproduce.
+
+How do you measure quality?
+Task-specific golden sets, unbiased preference tests, and regression dashboards. Changes are visible, not mysterious.

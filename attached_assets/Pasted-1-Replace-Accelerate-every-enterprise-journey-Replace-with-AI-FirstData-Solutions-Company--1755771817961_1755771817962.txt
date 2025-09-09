@@ -1,0 +1,41 @@
+1) Replace -- Accelerate every enterprise journey
+Replace with -- AI-FirstData Solutions Company
+---------------------------------------------------------------------------------------
+2) Replace -- AI native platform that combines intelligent automation, predictive analytics, and customer success—built to transform enterprises faster and boost lifetime value.
+ 
+Replace with -- Deep expertise in Data Cloud, AI, and Digital Engineering. Since 2013, we’ve helped Fortune 500 clients modernize their data platforms, operationalize AI/ML, and achieve measurable business outcomes. We are ISO 27001 certified and trusted for our ability to work with highly sensitive, regulated data environments while accelerating cloud and AI adoption.
+---------------------------------------------------------------------------------------
+3) Replace "Book a Demo" button and convert to "Contact Us"
+---------------------------------------------------------------------------------------
+4) Add a "Contact Us" form -- Clicking on the "Contact Us" button takes me there.
+---------------------------------------------------------------------------------------
+5) Replace -- © 2024 Decision Minds. All rights reserved. |Visit our website
+Replace with -- © 2025 Decision Minds, Inc. All rights reserved. | Visit our website
+---------------------------------------------------------------------------------------
+6) Replace -- entire content in this section --- "AI-FirstData Solutions Company"
+ 
+Replace with this text:
+Header: Unleashing the Power of AI-First Data Innovation
+
+At Decision Minds, we merge data cloud, AI, and digital engineering to help global enterprises accelerate transformation and drive measurable business value. With a proven track record of delivering scalable platforms and certified excellence, we are your trusted partner in the age of AI.
+ 
+Key Highlights
+20+ Active Clients (including 10+ Fortune 500)
+300+ Successful Client Engagements
+400+ Skilled Associates
+ISO 27001 & SOC 2 Type 2 Certified
+
+Tags:
+Artificial Intelligence, Data Cloud, Digital Engineering
+---------------------------------------------------------------------------------------
+7) Update these categories "Enterprise, Financial, Technology, Manufacturing, Semiconductors, Retail, Healthcare", in place of existing "ENTERPRISE, FINANCIAL, TECHNOLOGY, HEALTHCARE, MANUFACTURING, RETAIL".
+
+Also add "Customer Intelligence, Member Intelligence, Data Intelligence" as Sub-categories under that. That means, after adding  "Enterprise, Financial, Technology, Manufacturing, Semiconductors, Retail, Healthcare", in the next line add these sub-headers.
+ 
+Give some matching background to this section; Currently the text is not properly visible.
+---------------------------------------------------------------------------------------
+8) Remove complete section: 
+Ship faster, with platforms you already love. Connect your existing tech stack, import your data models, and deploy in minutes. 
+---------------------------------------------------------------------------------------
+9) Currently we are adding Icons with Success4, Finstra, MigrateX, DMU – Decision Minds University, ETL Accelerator and Infosec Accelerator.
+Please add these icons and add some relevant header image to the widget.
