@@ -44,7 +44,7 @@ export default function AIProPage() {
   ];
 
   useEffect(() => {
-    // Add new logs every 3 seconds
+    // Add new logs every 1 second
     const logInterval = setInterval(() => {
       const randomLog = sampleLogs[Math.floor(Math.random() * sampleLogs.length)];
       const now = new Date();
@@ -62,9 +62,9 @@ export default function AIProPage() {
       setLogs(prevLogs => [newLog, ...prevLogs.slice(0, 7)]);
       
       setTimeout(() => setNewLogAnimation(''), 1000);
-    }, 3000);
+    }, 1000);
 
-    // Add new analysis results every 5 seconds
+    // Add new analysis results every 1 second
     const analysisInterval = setInterval(() => {
       const randomAnalysis = sampleAnalysis[Math.floor(Math.random() * sampleAnalysis.length)];
       
@@ -80,7 +80,7 @@ export default function AIProPage() {
       setAnalysisResults(prevAnalysis => [newAnalysis, ...prevAnalysis.slice(0, 4)]);
       
       setTimeout(() => setNewAnalysisAnimation(''), 1000);
-    }, 5000);
+    }, 1000);
 
     return () => {
       clearInterval(logInterval);
