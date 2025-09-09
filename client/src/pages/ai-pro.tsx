@@ -1288,6 +1288,106 @@ export default function AIProPage() {
         </div>
       </section>
 
+      {/* Why Customers Choose Us Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mr-3">
+                  <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+                    <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+                  </svg>
+                </div>
+                <h2 className="text-4xl font-bold text-gray-800">Why Customers Choose Us</h2>
+              </div>
+              <p className="text-xl text-gray-600 max-w-4xl mx-auto">Purpose-built expertise and proven track record in serving BFSI and high-security industries.</p>
+            </div>
+
+            {/* Features Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              {/* Industry Focus */}
+              <div className="bg-blue-50 rounded-3xl p-8 border border-blue-100">
+                <div className="flex items-start">
+                  <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                    <svg className="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z" clipRule="evenodd" />
+                      <path d="M6 8h8v2H6V8zM6 12h8v2H6v-2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800 mb-4">Industry Focus</h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">Purpose-built specifically for Credit Unions, Regional Banks, and BFSI organizations. We possess deep understanding of complex regulatory requirements, compliance frameworks, and unique operational challenges that financial institutions face in today's evolving digital landscape.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Trusted Partner */}
+              <div className="bg-green-50 rounded-3xl p-8 border border-green-100">
+                <div className="flex items-start">
+                  <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                    <svg className="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div className="flex-grow">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-2xl font-bold text-gray-800">Trusted Partner</h3>
+                      <div className="bg-white rounded-xl px-4 py-2 shadow-sm border border-green-200">
+                        <div className="text-lg font-bold text-green-600">ISO</div>
+                        <div className="text-xs text-gray-600">27001 Certified</div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">ISO-27001 certified organization with extensive experience in high-security deployments, compliance-critical environments, and mission-critical infrastructure. Our security-first approach ensures your sensitive data and operations remain protected at all times.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Proven Expertise */}
+              <div className="bg-purple-50 rounded-3xl p-8 border border-purple-100">
+                <div className="flex items-start">
+                  <div className="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                    <svg className="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h2zm4-3a1 1 0 00-1 1v1h2V4a1 1 0 00-1-1zM7.707 14.707a1 1 0 01-1.414-1.414L8.586 11H7a1 1 0 110-2h4a1 1 0 011 1v4a1 1 0 11-2 0v-1.586l-2.293 2.293z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div className="flex-grow">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-2xl font-bold text-gray-800">Proven Expertise</h3>
+                      <div className="bg-white rounded-xl px-4 py-2 shadow-sm border border-purple-200">
+                        <div className="text-lg font-bold text-purple-600">10+</div>
+                        <div className="text-xs text-gray-600">Years Experience</div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Over a decade of specialized experience in data engineering, cloud infrastructure, and AI implementation with a proven track record of successful deployments in mission-critical environments. Our team has delivered complex solutions for Fortune 500 companies and regulated industries worldwide.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Future-Ready */}
+              <div className="bg-orange-50 rounded-3xl p-8 border border-orange-100">
+                <div className="flex items-start">
+                  <div className="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                    <svg className="w-8 h-8 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-800 mb-4">Future-Ready</h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">Advanced AI observability and intelligent automation are fundamentally integrated into our support model, ensuring your operations stay ahead of technological evolution. Our forward-thinking approach prepares your infrastructure for emerging challenges and opportunities in the digital economy.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       <style>{`
         @keyframes slideInLeft {
           from {
