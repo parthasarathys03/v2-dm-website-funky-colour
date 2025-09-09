@@ -833,7 +833,7 @@ export default function NudgeLandingPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
             {/* AI-enabled Production Support */}
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 flex flex-col h-full">
               <div className="flex items-center mb-6">
@@ -931,6 +931,39 @@ export default function NudgeLandingPage() {
                 onClick={() =>
                   window.open("https://infosec.decisionminds.com/", "_blank")
                 }
+              >
+                <Play className="w-4 h-4 mr-2" />
+                Overview
+              </Button>
+            </div>
+
+            {/* DataOps Platform Solutions */}
+            <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 flex flex-col h-full">
+              <div className="flex items-center mb-6">
+                <div className="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center mr-4">
+                  <Database className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-black">
+                  DataOps Platform Solutions
+                </h3>
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-8 flex-grow">
+                Empowering enterprises to optimize, automate, and modernize data operations across diverse sectors with scalable DataOps solutions that ensure seamless operations across platforms, pipelines, governance, and analytics.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-8">
+                <span className="px-3 py-1 bg-orange-200 text-orange-800 rounded-full text-sm font-medium">
+                  Data Infrastructure & Cloud
+                </span>
+                <span className="px-3 py-1 bg-orange-200 text-orange-800 rounded-full text-sm font-medium">
+                  Data Pipelines / Integration / ETL
+                </span>
+                <span className="px-3 py-1 bg-orange-200 text-orange-800 rounded-full text-sm font-medium">
+                  Data Visualization & BI
+                </span>
+              </div>
+              <Button 
+                className="bg-orange-600 text-white px-6 py-3 hover:bg-orange-700 transition-colors mt-auto"
+                onClick={() => window.location.href = '/dataops'}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
