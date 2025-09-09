@@ -862,7 +862,7 @@ export default function NudgeLandingPage() {
               </div>
               <Button 
                 className="bg-blue-600 text-white px-6 py-3 hover:bg-blue-700 transition-colors mt-auto"
-                onClick={() => window.location.href = '/ai-production'}
+                onClick={() => window.location.href = '/ai-pro'}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
