@@ -534,16 +534,23 @@ export default function AIProPage() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Line-by-Line Animation Effects
+  // Continuous Line-by-Line Animation Effects
   useEffect(() => {
-    if (currentFindingIndex >= aiFindings.length) {
-      setAnalysisComplete(true);
-      return;
-    }
+    if (currentFindingIndex === -1) return; // Don't start until initialized
 
-    // Show complete line immediately, then move to next after delay
     const nextTimer = setTimeout(() => {
-      setCurrentFindingIndex(prev => prev + 1);
+      if (currentFindingIndex >= aiFindings.length - 1) {
+        // Reset to start for continuous loop
+        setCurrentFindingIndex(0);
+        setAnalysisComplete(false);
+      } else {
+        setCurrentFindingIndex(prev => prev + 1);
+      }
+      
+      // Mark complete when showing last finding
+      if (currentFindingIndex === aiFindings.length - 1) {
+        setAnalysisComplete(true);
+      }
     }, 1200); // Pause before next finding
 
     return () => clearTimeout(nextTimer);
