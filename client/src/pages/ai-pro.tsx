@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from "@/components/Header";
-import { FileText, Triangle, Bot, BarChart3, PieChart, GitBranch, Wrench, Rocket, CheckCircle, Play, AlertTriangle, ArrowRight } from "lucide-react";
+import { FileText, Triangle, Bot, BarChart3, PieChart, GitBranch, Wrench, Rocket, CheckCircle, Play, AlertTriangle, ArrowRight, TrendingUp, Clock, Shield, AlertCircle } from "lucide-react";
 // Removed recharts import due to component issues
 
 export default function AIProPage() {
@@ -478,6 +478,64 @@ export default function AIProPage() {
                   <AlertTriangle className="w-5 h-5 mr-2" />
                   Simulate Failure
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Analytics Dashboard Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+              {/* Header */}
+              <div className="text-center mb-12">
+                <h2 className="text-4xl font-bold text-blue-600 mb-4">Analytics Dashboard</h2>
+                <p className="text-lg text-gray-600">Real-time insights and performance metrics</p>
+              </div>
+
+              {/* Metrics Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {/* Total Workflows */}
+                <div className="bg-white rounded-2xl p-6 border border-gray-200 relative">
+                  <div className="flex items-start justify-between mb-4">
+                    <TrendingUp className="w-8 h-8 text-green-600" />
+                    <span className="text-green-600 text-sm font-semibold bg-green-50 px-2 py-1 rounded">+12%</span>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900 mb-1">2847</div>
+                  <div className="text-gray-600 text-sm">Total Workflows</div>
+                </div>
+
+                {/* Avg Response Time */}
+                <div className="bg-white rounded-2xl p-6 border border-gray-200 relative">
+                  <div className="flex items-start justify-between mb-4">
+                    <Clock className="w-8 h-8 text-blue-600" />
+                    <span className="text-red-600 text-sm font-semibold bg-red-50 px-2 py-1 rounded">-23%</span>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900 mb-1">142ms</div>
+                  <div className="text-gray-600 text-sm">Avg Response Time (ms)</div>
+                </div>
+
+                {/* Success Rate */}
+                <div className="bg-white rounded-2xl p-6 border border-gray-200 relative">
+                  <div className="flex items-start justify-between mb-4">
+                    <Shield className="w-8 h-8 text-blue-600" />
+                    <span className="text-green-600 text-sm font-semibold bg-green-50 px-2 py-1 rounded">+5%</span>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900 mb-1">99%</div>
+                  <div className="text-gray-600 text-sm">Success Rate (%)</div>
+                </div>
+
+                {/* Active Errors */}
+                <div className="bg-white rounded-2xl p-6 border border-gray-200 relative">
+                  <div className="flex items-start justify-between mb-4">
+                    <AlertTriangle className="w-8 h-8 text-purple-600" />
+                    <span className="text-red-600 text-sm font-semibold bg-red-50 px-2 py-1 rounded">-18%</span>
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900 mb-1">23</div>
+                  <div className="text-gray-600 text-sm">Active Errors</div>
+                </div>
               </div>
             </div>
           </div>
