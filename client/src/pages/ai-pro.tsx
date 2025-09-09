@@ -31,7 +31,7 @@ export default function AIProPage() {
   const [currentStage, setCurrentStage] = useState(0);
   const [pipelineStatus, setPipelineStatus] = useState('idle'); // idle, running, success, failed
   const [simulateFailure, setSimulateFailure] = useState(false);
-  const [chartsLoaded, setChartsLoaded] = useState(false);
+  const [chartsLoaded, setChartsLoaded] = useState(true);
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
@@ -618,32 +618,32 @@ export default function AIProPage() {
                   
                   {/* Chart bars */}
                   <div className="absolute top-6 bottom-10 left-10 right-4 flex items-end justify-between px-4">
-                    {workflowData.map((item, index) => (
-                      <div key={item.month} className="flex flex-col items-center w-12">
-                        <div 
-                          className="relative w-8 h-full cursor-pointer"
-                          onMouseEnter={(e) => {
-                            setHoveredBar(index);
-                            const rect = e.currentTarget.getBoundingClientRect();
-                            setTooltipPosition({ 
-                              x: rect.left + rect.width / 2, 
-                              y: rect.top 
-                            });
-                          }}
-                          onMouseLeave={() => setHoveredBar(null)}
-                        >
+                    {workflowData.map((item, index) => {
+                      const barHeight = (item.value / 180) * 100;
+                      return (
+                        <div key={item.month} className="flex flex-col items-center w-12 h-full justify-end">
                           <div 
-                            className={`absolute bottom-0 w-full bg-blue-500 transition-all duration-1000 ease-out hover:bg-blue-600 ${
+                            className={`w-8 bg-blue-600 border border-blue-700 transition-all duration-1000 ease-out hover:bg-blue-700 cursor-pointer rounded-t-sm shadow-sm ${
                               chartsLoaded ? 'opacity-100' : 'opacity-0'
                             }`}
                             style={{
-                              height: chartsLoaded ? `${(item.value / 180) * 100}%` : '0%',
-                              transitionDelay: `${index * 200}ms`
+                              height: chartsLoaded ? `${Math.max(barHeight, 10)}%` : '0%',
+                              transitionDelay: `${index * 200}ms`,
+                              minHeight: '20px'
                             }}
+                            onMouseEnter={(e) => {
+                              setHoveredBar(index);
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              setTooltipPosition({ 
+                                x: rect.left + rect.width / 2, 
+                                y: rect.top 
+                              });
+                            }}
+                            onMouseLeave={() => setHoveredBar(null)}
                           ></div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                   
                   {/* X-axis labels */}
