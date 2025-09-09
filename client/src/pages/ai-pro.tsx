@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from "@/components/Header";
-import { FileText, Triangle, Bot, BarChart3 } from "lucide-react";
+import { FileText, Triangle, Bot, BarChart3, PieChart } from "lucide-react";
+// Removed recharts import due to component issues
 
 export default function AIProPage() {
   const [logs, setLogs] = useState([
@@ -187,7 +188,73 @@ export default function AIProPage() {
         </div>
       </section>
 
-      <style jsx>{`
+      {/* Error Severity Distribution Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+              {/* Header */}
+              <div className="flex items-center mb-8">
+                <PieChart className="w-8 h-8 text-purple-600 mr-3" />
+                <h2 className="text-2xl font-bold text-black">Error Severity Distribution</h2>
+              </div>
+
+              {/* Chart Container */}
+              <div className="bg-white rounded-2xl p-6 border border-gray-200">
+                <div className="h-96 w-full flex items-center justify-center">
+                  <div className="relative w-80 h-80">
+                    {/* CSS Donut Chart */}
+                    <div className="donut-chart">
+                      <div className="slice critical" style={{
+                        '--percentage': '12.5',
+                        '--color': '#ef4444',
+                        '--rotation': '0deg'
+                      }}></div>
+                      <div className="slice high" style={{
+                        '--percentage': '29.17',
+                        '--color': '#f59e0b',
+                        '--rotation': '45deg'
+                      }}></div>
+                      <div className="slice medium" style={{
+                        '--percentage': '33.33',
+                        '--color': '#3b82f6',
+                        '--rotation': '150deg'
+                      }}></div>
+                      <div className="slice low" style={{
+                        '--percentage': '25',
+                        '--color': '#10b981',
+                        '--rotation': '270deg'
+                      }}></div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Legend */}
+                <div className="flex justify-center items-center space-x-6 mt-6">
+                  <div className="flex items-center">
+                    <div className="w-4 h-4 bg-red-500 rounded-full mr-2"></div>
+                    <span className="text-gray-600">Critical</span>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="w-4 h-4 bg-yellow-500 rounded-full mr-2"></div>
+                    <span className="text-gray-600">High</span>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                    <span className="text-gray-600">Medium</span>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                    <span className="text-gray-600">Low</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>{`
         @keyframes slideInLeft {
           from {
             opacity: 0;
@@ -219,6 +286,34 @@ export default function AIProPage() {
             opacity: 1;
             transform: translateY(0);
           }
+        }
+
+        .donut-chart {
+          position: relative;
+          width: 280px;
+          height: 280px;
+          border-radius: 50%;
+          background: conic-gradient(
+            #ef4444 0deg 45deg,
+            #f59e0b 45deg 150deg,
+            #3b82f6 150deg 270deg,
+            #10b981 270deg 360deg
+          );
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        
+        .donut-chart::after {
+          content: '';
+          position: absolute;
+          width: 160px;
+          height: 160px;
+          background: white;
+          border-radius: 50%;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
         }
       `}</style>
     </div>
