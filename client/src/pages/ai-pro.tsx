@@ -25,15 +25,15 @@ export default function AIProPage() {
 
   const [newLogAnimation, setNewLogAnimation] = useState('');
   const [newAnalysisAnimation, setNewAnalysisAnimation] = useState('');
-  const [selectedSegment, setSelectedSegment] = useState(null);
+  const [selectedSegment, setSelectedSegment] = useState<string | null>(null);
   const [showChartDetails, setShowChartDetails] = useState(false);
   const [pipelineRunning, setPipelineRunning] = useState(false);
   const [currentStage, setCurrentStage] = useState(0);
   const [pipelineStatus, setPipelineStatus] = useState('idle'); // idle, running, success, failed
   const [simulateFailure, setSimulateFailure] = useState(false);
   const [chartsLoaded, setChartsLoaded] = useState(false);
-  const [hoveredBar, setHoveredBar] = useState(null);
-  const [hoveredPoint, setHoveredPoint] = useState(null);
+  const [hoveredBar, setHoveredBar] = useState<number | null>(null);
+  const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
 
   const workflowData = [
@@ -317,6 +317,7 @@ export default function AIProPage() {
                   <div className="mt-6 bg-gray-50 rounded-xl p-6 border border-gray-200">
                     {(() => {
                       const item = chartData.find(data => data.name === selectedSegment);
+                      if (!item) return null;
                       return (
                         <div>
                           <div className="flex justify-between items-center mb-4">
@@ -653,7 +654,7 @@ export default function AIProPage() {
                   </div>
                   
                   {/* Bar Chart Tooltip */}
-                  {hoveredBar !== null && (
+                  {hoveredBar !== null && workflowData[hoveredBar] && (
                     <div 
                       className="fixed bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full"
                       style={{
@@ -757,12 +758,16 @@ export default function AIProPage() {
                           style={{ transitionDelay: `${index * 300 + 1000}ms` }}
                           onMouseEnter={(e) => {
                             setHoveredPoint(index);
-                            const rect = e.currentTarget.closest('.relative').getBoundingClientRect();
-                            const svgRect = e.currentTarget.closest('svg').getBoundingClientRect();
-                            setTooltipPosition({ 
-                              x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
-                              y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
-                            });
+                            const relativeEl = e.currentTarget.closest('.relative') as HTMLElement;
+                            const svgEl = e.currentTarget.closest('svg') as SVGElement;
+                            if (relativeEl && svgEl) {
+                              const rect = relativeEl.getBoundingClientRect();
+                              const svgRect = svgEl.getBoundingClientRect();
+                              setTooltipPosition({ 
+                                x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
+                                y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
+                              });
+                            }
                           }}
                           onMouseLeave={() => setHoveredPoint(null)}
                         />
@@ -779,12 +784,16 @@ export default function AIProPage() {
                           className="cursor-pointer"
                           onMouseEnter={(e) => {
                             setHoveredPoint(index);
-                            const rect = e.currentTarget.closest('.relative').getBoundingClientRect();
-                            const svgRect = e.currentTarget.closest('svg').getBoundingClientRect();
-                            setTooltipPosition({ 
-                              x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
-                              y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
-                            });
+                            const relativeEl = e.currentTarget.closest('.relative') as HTMLElement;
+                            const svgEl = e.currentTarget.closest('svg') as SVGElement;
+                            if (relativeEl && svgEl) {
+                              const rect = relativeEl.getBoundingClientRect();
+                              const svgRect = svgEl.getBoundingClientRect();
+                              setTooltipPosition({ 
+                                x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
+                                y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
+                              });
+                            }
                           }}
                           onMouseLeave={() => setHoveredPoint(null)}
                         />
@@ -800,7 +809,7 @@ export default function AIProPage() {
                   </div>
                   
                   {/* Line Chart Tooltip */}
-                  {hoveredPoint !== null && (
+                  {hoveredPoint !== null && errorTrendData[hoveredPoint] && (
                     <div 
                       className="fixed bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full"
                       style={{
