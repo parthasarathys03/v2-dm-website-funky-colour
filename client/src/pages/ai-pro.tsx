@@ -579,21 +579,30 @@ export default function AIProPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               
               {/* Workflow Performance Chart */}
-              <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+              <div className="border border-gray-200 rounded-2xl p-6 bg-white">
                 <div className="flex items-center mb-6">
-                  <BarChart3 className="w-6 h-6 text-blue-600 mr-3" />
-                  <h3 className="text-xl font-bold text-gray-800">Workflow Performance</h3>
+                  <BarChart3 className="w-5 h-5 text-blue-600 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-800">Workflow Performance</h3>
                 </div>
                 
-                <div className="relative h-64 bg-white rounded-xl p-4 border border-gray-200">
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-lg text-sm font-medium">
+                <div className="relative h-72 bg-white">
+                  <div className="absolute top-2 right-2">
+                    <span className="bg-blue-500 text-white px-2 py-1 rounded text-xs font-medium">
                       Successful Workflows
                     </span>
                   </div>
                   
+                  {/* Grid background */}
+                  <div className="absolute inset-0 mt-6 mb-6 ml-10 mr-4">
+                    <div className="h-full w-full grid grid-rows-9 grid-cols-6 border border-gray-200">
+                      {Array.from({ length: 54 }).map((_, i) => (
+                        <div key={i} className="border-r border-b border-gray-100"></div>
+                      ))}
+                    </div>
+                  </div>
+                  
                   {/* Y-axis labels */}
-                  <div className="absolute left-2 top-4 bottom-8 flex flex-col justify-between text-xs text-gray-500">
+                  <div className="absolute left-0 top-6 bottom-6 flex flex-col justify-between text-xs text-gray-500">
                     <span>180</span>
                     <span>160</span>
                     <span>140</span>
@@ -607,11 +616,11 @@ export default function AIProPage() {
                   </div>
                   
                   {/* Chart bars */}
-                  <div className="ml-8 mr-4 mt-8 mb-8 h-full flex items-end justify-between space-x-2">
+                  <div className="absolute top-6 bottom-10 left-10 right-4 flex items-end justify-between px-4">
                     {workflowData.map((item, index) => (
-                      <div key={item.month} className="flex flex-col items-center flex-1">
+                      <div key={item.month} className="flex flex-col items-center w-12">
                         <div 
-                          className="relative w-full max-w-12 h-40 bg-gray-100 rounded-t cursor-pointer"
+                          className="relative w-8 h-full cursor-pointer"
                           onMouseEnter={(e) => {
                             setHoveredBar(index);
                             const rect = e.currentTarget.getBoundingClientRect();
@@ -623,17 +632,23 @@ export default function AIProPage() {
                           onMouseLeave={() => setHoveredBar(null)}
                         >
                           <div 
-                            className={`absolute bottom-0 w-full bg-blue-500 rounded-t transition-all duration-1000 ease-out hover:bg-blue-600 ${
+                            className={`absolute bottom-0 w-full bg-blue-500 transition-all duration-1000 ease-out hover:bg-blue-600 ${
                               chartsLoaded ? 'opacity-100' : 'opacity-0'
                             }`}
                             style={{
-                              height: chartsLoaded ? item.height : '0%',
+                              height: chartsLoaded ? `${(item.value / 180) * 100}%` : '0%',
                               transitionDelay: `${index * 200}ms`
                             }}
                           ></div>
                         </div>
-                        <span className="text-xs text-gray-600 mt-2">{item.month}</span>
                       </div>
+                    ))}
+                  </div>
+                  
+                  {/* X-axis labels */}
+                  <div className="absolute bottom-0 left-10 right-4 flex justify-between px-4">
+                    {workflowData.map((item) => (
+                      <span key={item.month} className="text-xs text-gray-600 w-12 text-center">{item.month}</span>
                     ))}
                   </div>
                   
@@ -657,21 +672,30 @@ export default function AIProPage() {
               </div>
 
               {/* Error Trends Chart */}
-              <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+              <div className="border border-gray-200 rounded-2xl p-6 bg-white">
                 <div className="flex items-center mb-6">
-                  <TrendingUp className="w-6 h-6 text-green-600 mr-3" />
-                  <h3 className="text-xl font-bold text-gray-800">Error Trends</h3>
+                  <TrendingUp className="w-5 h-5 text-green-600 mr-2" />
+                  <h3 className="text-lg font-semibold text-gray-800">Error Trends</h3>
                 </div>
                 
-                <div className="relative h-64 bg-white rounded-xl p-4 border border-gray-200">
-                  <div className="absolute top-4 right-4">
-                    <span className="bg-green-100 text-green-800 px-3 py-1 rounded-lg text-sm font-medium">
+                <div className="relative h-72 bg-white">
+                  <div className="absolute top-2 right-2">
+                    <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">
                       Error Count
                     </span>
                   </div>
                   
+                  {/* Grid background */}
+                  <div className="absolute inset-0 mt-6 mb-6 ml-10 mr-4">
+                    <div className="h-full w-full grid grid-rows-9 grid-cols-6 border border-gray-200">
+                      {Array.from({ length: 54 }).map((_, i) => (
+                        <div key={i} className="border-r border-b border-gray-100"></div>
+                      ))}
+                    </div>
+                  </div>
+                  
                   {/* Y-axis labels */}
-                  <div className="absolute left-2 top-4 bottom-8 flex flex-col justify-between text-xs text-gray-500">
+                  <div className="absolute left-0 top-6 bottom-6 flex flex-col justify-between text-xs text-gray-500">
                     <span>45</span>
                     <span>40</span>
                     <span>35</span>
@@ -681,29 +705,23 @@ export default function AIProPage() {
                     <span>15</span>
                     <span>10</span>
                     <span>5</span>
+                    <span>0</span>
                   </div>
                   
                   {/* Chart area */}
-                  <div className="ml-8 mr-4 mt-8 mb-8 h-full relative">
-                    {/* Grid lines */}
-                    <div className="absolute inset-0 grid grid-rows-9 opacity-20">
-                      {Array.from({ length: 9 }).map((_, i) => (
-                        <div key={i} className="border-t border-gray-300"></div>
-                      ))}
-                    </div>
-                    
+                  <div className="absolute top-6 bottom-10 left-10 right-4">
                     {/* Line chart */}
-                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
                       <defs>
                         <linearGradient id="errorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="#10b981" stopOpacity="0.3" />
-                          <stop offset="100%" stopColor="#10b981" stopOpacity="0.1" />
+                          <stop offset="0%" stopColor="#10b981" stopOpacity="0.2" />
+                          <stop offset="100%" stopColor="#10b981" stopOpacity="0.05" />
                         </linearGradient>
                       </defs>
                       
                       {/* Filled area */}
                       <path
-                        d="M 8.33,12 L 25,26 L 41.67,44 L 58.33,38 L 75,50 L 91.67,64 L 91.67,100 L 8.33,100 Z"
+                        d="M 8.33,2.22 L 25,15.56 L 41.67,37.78 L 58.33,28.89 L 75,44.44 L 91.67,60 L 91.67,100 L 8.33,100 Z"
                         fill="url(#errorGradient)"
                         className={`transition-all duration-2000 ease-out ${
                           chartsLoaded ? 'opacity-100' : 'opacity-0'
@@ -712,9 +730,9 @@ export default function AIProPage() {
                       
                       {/* Line */}
                       <path
-                        d="M 8.33,12 L 25,26 L 41.67,44 L 58.33,38 L 75,50 L 91.67,64"
+                        d="M 8.33,2.22 L 25,15.56 L 41.67,37.78 L 58.33,28.89 L 75,44.44 L 91.67,60"
                         stroke="#10b981"
-                        strokeWidth="2"
+                        strokeWidth="3"
                         fill="none"
                         className={`transition-all duration-2000 ease-out ${
                           chartsLoaded ? 'opacity-100' : 'opacity-0'
@@ -730,10 +748,10 @@ export default function AIProPage() {
                         <circle
                           key={point.week}
                           cx={point.x}
-                          cy={100 - (point.value / 45) * 88}
-                          r="2"
+                          cy={100 - ((point.value / 45) * 100)}
+                          r="3"
                           fill="#10b981"
-                          className={`transition-all duration-1000 ease-out cursor-pointer hover:r-3 ${
+                          className={`transition-all duration-1000 ease-out cursor-pointer ${
                             chartsLoaded ? 'opacity-100' : 'opacity-0'
                           }`}
                           style={{ transitionDelay: `${index * 300 + 1000}ms` }}
@@ -743,7 +761,7 @@ export default function AIProPage() {
                             const svgRect = e.currentTarget.closest('svg').getBoundingClientRect();
                             setTooltipPosition({ 
                               x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
-                              y: svgRect.top + ((100 - (point.value / 45) * 88) / 100) * svgRect.height 
+                              y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
                             });
                           }}
                           onMouseLeave={() => setHoveredPoint(null)}
@@ -755,8 +773,8 @@ export default function AIProPage() {
                         <circle
                           key={`hover-${point.week}`}
                           cx={point.x}
-                          cy={100 - (point.value / 45) * 88}
-                          r="8"
+                          cy={100 - ((point.value / 45) * 100)}
+                          r="10"
                           fill="transparent"
                           className="cursor-pointer"
                           onMouseEnter={(e) => {
@@ -765,7 +783,7 @@ export default function AIProPage() {
                             const svgRect = e.currentTarget.closest('svg').getBoundingClientRect();
                             setTooltipPosition({ 
                               x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
-                              y: svgRect.top + ((100 - (point.value / 45) * 88) / 100) * svgRect.height 
+                              y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
                             });
                           }}
                           onMouseLeave={() => setHoveredPoint(null)}
@@ -775,9 +793,9 @@ export default function AIProPage() {
                   </div>
                   
                   {/* X-axis labels */}
-                  <div className="ml-8 mr-4 flex justify-between text-xs text-gray-600">
+                  <div className="absolute bottom-0 left-10 right-4 flex justify-between px-4">
                     {errorTrendData.map((item) => (
-                      <span key={item.week}>{item.week}</span>
+                      <span key={item.week} className="text-xs text-gray-600 w-12 text-center">{item.week}</span>
                     ))}
                   </div>
                   
