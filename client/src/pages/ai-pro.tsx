@@ -1399,8 +1399,11 @@ export default function AIProPage() {
               {/* Left Side - Logo and Description */}
               <div>
                 <div className="mb-6">
-                  <h3 className="text-2xl font-bold text-gray-800 mb-2">
-                    <span className="text-blue-600">decision</span><span className="text-gray-800">minds</span>
+                  <h3 className="text-2xl font-bold mb-2 flex items-center">
+                    <span className="text-blue-600">decision</span>
+                    <span className="text-orange-500 mx-1">∞</span>
+                    <span className="text-orange-500">minds</span>
+                    <span className="text-gray-400 text-sm ml-1">®</span>
                   </h3>
                 </div>
                 <p className="text-gray-600 text-base leading-relaxed max-w-md">Revolutionary AI-powered platform for intelligent decision making.</p>
