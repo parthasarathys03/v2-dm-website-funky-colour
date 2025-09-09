@@ -25,6 +25,15 @@ export default function AIProPage() {
 
   const [newLogAnimation, setNewLogAnimation] = useState('');
   const [newAnalysisAnimation, setNewAnalysisAnimation] = useState('');
+  const [selectedSegment, setSelectedSegment] = useState(null);
+  const [showChartDetails, setShowChartDetails] = useState(false);
+
+  const chartData = [
+    { name: 'Critical', value: 15, percentage: '12.5%', stage: 'Immediate Action Required', color: '#ef4444', count: 15 },
+    { name: 'High', value: 35, percentage: '29.2%', stage: 'Priority Resolution', color: '#f59e0b', count: 35 },
+    { name: 'Medium', value: 40, percentage: '33.3%', stage: 'Scheduled Maintenance', color: '#3b82f6', count: 40 },
+    { name: 'Low', value: 30, percentage: '25%', stage: 'Monitoring Phase', color: '#10b981', count: 30 }
+  ];
 
   // Sample new logs and analysis data
   const sampleLogs = [
@@ -204,30 +213,64 @@ export default function AIProPage() {
                 <div className="h-96 w-full flex items-center justify-center">
                   <div className="relative w-80 h-80">
                     {/* CSS Donut Chart */}
-                    <div className="donut-chart">
-                      <div className="slice critical" style={{
-                        '--percentage': '12.5',
-                        '--color': '#ef4444',
-                        '--rotation': '0deg'
-                      }}></div>
-                      <div className="slice high" style={{
-                        '--percentage': '29.17',
-                        '--color': '#f59e0b',
-                        '--rotation': '45deg'
-                      }}></div>
-                      <div className="slice medium" style={{
-                        '--percentage': '33.33',
-                        '--color': '#3b82f6',
-                        '--rotation': '150deg'
-                      }}></div>
-                      <div className="slice low" style={{
-                        '--percentage': '25',
-                        '--color': '#10b981',
-                        '--rotation': '270deg'
-                      }}></div>
+                    <div 
+                      className="donut-chart cursor-pointer transform transition-transform duration-200 hover:scale-105"
+                      onClick={() => setShowChartDetails(!showChartDetails)}
+                    >
+                      <div className="slice critical"></div>
+                      <div className="slice high"></div>
+                      <div className="slice medium"></div>
+                      <div className="slice low"></div>
+                      
+                      {/* Center Text */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-gray-800">120</div>
+                          <div className="text-sm text-gray-600">Total Errors</div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
+                
+                {/* Chart Details Modal/Overlay */}
+                {showChartDetails && (
+                  <div className="mt-6 bg-gray-50 rounded-xl p-6 border border-gray-200">
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-lg font-semibold text-gray-800">Error Details by Severity</h3>
+                      <button 
+                        onClick={() => setShowChartDetails(false)}
+                        className="text-gray-500 hover:text-gray-700 text-xl"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {chartData.map((item, index) => (
+                        <div key={item.name} className="bg-white rounded-lg p-4 border border-gray-200">
+                          <div className="flex items-center mb-2">
+                            <div 
+                              className="w-4 h-4 rounded-full mr-3"
+                              style={{ backgroundColor: item.color }}
+                            ></div>
+                            <span className="font-semibold text-gray-800">{item.name}</span>
+                          </div>
+                          <div className="space-y-1">
+                            <div className="text-sm text-gray-600">
+                              <span className="font-medium">Count:</span> {item.count} errors
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              <span className="font-medium">Percentage:</span> {item.percentage}
+                            </div>
+                            <div className="text-sm text-gray-600">
+                              <span className="font-medium">Stage:</span> {item.stage}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 
                 {/* Legend */}
                 <div className="flex justify-center items-center space-x-6 mt-6">
@@ -314,6 +357,11 @@ export default function AIProPage() {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
+          z-index: 1;
+        }
+        
+        .donut-chart:hover {
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
       `}</style>
     </div>
