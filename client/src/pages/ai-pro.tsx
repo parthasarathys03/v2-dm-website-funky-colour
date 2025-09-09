@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Header from "@/components/Header";
 import { FileText, Triangle, Bot, BarChart3, PieChart, GitBranch, Wrench, Rocket, CheckCircle, Play, AlertTriangle, ArrowRight, TrendingUp, Clock, Shield, AlertCircle } from "lucide-react";
-import { Doughnut } from 'react-chartjs-2';
+import { Doughnut, Bar, Line } from 'react-chartjs-2';
 import Lottie from 'lottie-react';
 import {
   Chart as ChartJS,
@@ -12,11 +12,13 @@ import {
   LinearScale,
   PointElement,
   LineElement,
-  Title
+  BarElement,
+  Title,
+  Filler
 } from 'chart.js';
 
 // Register Chart.js components
-ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, PointElement, LineElement, Title);
+ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Filler);
 
 export default function AIProPage() {
   const [logs, setLogs] = useState([
@@ -217,6 +219,214 @@ export default function AIProPage() {
         sc: "#ef4444",
         ip: 0,
         op: 60,
+        st: 0,
+        bm: 0
+      }
+    ],
+    markers: []
+  };
+
+  // Chart.js Bar Chart Configuration for Workflow Performance
+  const barChartData = {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [{
+      label: 'Successful Workflows',
+      data: [120, 135, 145, 130, 160, 165],
+      backgroundColor: [
+        'rgba(59, 130, 246, 0.8)',
+        'rgba(16, 185, 129, 0.8)', 
+        'rgba(139, 92, 246, 0.8)',
+        'rgba(245, 158, 11, 0.8)',
+        'rgba(239, 68, 68, 0.8)',
+        'rgba(236, 72, 153, 0.8)'
+      ],
+      borderColor: [
+        'rgba(59, 130, 246, 1)',
+        'rgba(16, 185, 129, 1)',
+        'rgba(139, 92, 246, 1)',
+        'rgba(245, 158, 11, 1)',
+        'rgba(239, 68, 68, 1)',
+        'rgba(236, 72, 153, 1)'
+      ],
+      borderWidth: 2,
+      borderRadius: 8,
+      borderSkipped: false,
+    }]
+  };
+
+  const barChartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        titleColor: 'white',
+        bodyColor: 'white',
+        cornerRadius: 8,
+        callbacks: {
+          label: function(context: any) {
+            return `${context.dataset.label}: ${context.parsed.y} workflows`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: {
+          display: true,
+          color: 'rgba(156, 163, 175, 0.2)'
+        },
+        ticks: {
+          color: '#6b7280'
+        }
+      },
+      y: {
+        beginAtZero: true,
+        grid: {
+          display: true,
+          color: 'rgba(156, 163, 175, 0.2)'
+        },
+        ticks: {
+          color: '#6b7280'
+        }
+      }
+    },
+    animation: {
+      duration: 2000,
+      easing: 'easeOutQuart' as const,
+      delay: (context: any) => context.dataIndex * 200,
+    },
+    elements: {
+      bar: {
+        backgroundColor: 'rgba(59, 130, 246, 0.8)'
+      }
+    }
+  };
+
+  // Chart.js Line Chart Configuration for Error Trends  
+  const lineChartData = {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+    datasets: [{
+      label: 'Error Count',
+      data: [44, 38, 28, 32, 25, 18],
+      borderColor: 'rgba(16, 185, 129, 1)',
+      backgroundColor: 'rgba(16, 185, 129, 0.1)',
+      borderWidth: 3,
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: 'rgba(16, 185, 129, 1)',
+      pointBorderColor: 'white',
+      pointBorderWidth: 3,
+      pointRadius: 6,
+      pointHoverRadius: 8,
+      pointHoverBackgroundColor: 'rgba(16, 185, 129, 1)',
+      pointHoverBorderColor: 'white',
+      pointHoverBorderWidth: 3,
+    }]
+  };
+
+  const lineChartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false
+      },
+      tooltip: {
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        titleColor: 'white',
+        bodyColor: 'white',
+        cornerRadius: 8,
+        callbacks: {
+          label: function(context: any) {
+            return `${context.dataset.label}: ${context.parsed.y} errors`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: {
+          display: true,
+          color: 'rgba(156, 163, 175, 0.2)'
+        },
+        ticks: {
+          color: '#6b7280'
+        }
+      },
+      y: {
+        beginAtZero: true,
+        grid: {
+          display: true,
+          color: 'rgba(156, 163, 175, 0.2)'
+        },
+        ticks: {
+          color: '#6b7280'
+        }
+      }
+    },
+    animation: {
+      duration: 2500,
+      easing: 'easeOutQuart' as const,
+    },
+    elements: {
+      line: {
+        tension: 0.4
+      },
+      point: {
+        radius: 6,
+        hoverRadius: 8
+      }
+    }
+  };
+
+  // Background Lottie Animation for Charts
+  const chartBackgroundAnimation = {
+    v: "5.7.4",
+    fr: 30,
+    ip: 0,
+    op: 120,
+    w: 400,
+    h: 300,
+    nm: "Chart Background",
+    ddd: 0,
+    assets: [],
+    layers: [
+      {
+        ddd: 0,
+        ind: 1,
+        ty: 1,
+        nm: "Background Glow",
+        sr: 1,
+        ks: {
+          o: { a: 1, k: [
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 0, s: [20] },
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 30, s: [40] },
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 60, s: [25] },
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 90, s: [35] },
+            { t: 119, s: [20] }
+          ] },
+          r: { a: 1, k: [
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 0, s: [0] },
+            { t: 119, s: [360] }
+          ] },
+          p: { a: 0, k: [200, 150, 0] },
+          a: { a: 0, k: [0, 0, 0] },
+          s: { a: 1, k: [
+            { i: { x: [0.833, 0.833, 0.833], y: [0.833, 0.833, 0.833] }, o: { x: [0.167, 0.167, 0.167], y: [0.167, 0.167, 0.167] }, t: 0, s: [100, 100, 100] },
+            { i: { x: [0.833, 0.833, 0.833], y: [0.833, 0.833, 0.833] }, o: { x: [0.167, 0.167, 0.167], y: [0.167, 0.167, 0.167] }, t: 60, s: [120, 120, 100] },
+            { t: 119, s: [100, 100, 100] }
+          ] }
+        },
+        ao: 0,
+        sw: 400,
+        sh: 300,
+        sc: "#3b82f6",
+        ip: 0,
+        op: 120,
         st: 0,
         bm: 0
       }
@@ -840,256 +1050,73 @@ export default function AIProPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               
               {/* Workflow Performance Chart */}
-              <div className="border border-gray-200 rounded-2xl p-6 bg-white">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center">
-                    <BarChart3 className="w-5 h-5 text-blue-600 mr-2" />
-                    <h3 className="text-lg font-semibold text-gray-800">Workflow Performance</h3>
-                  </div>
+              <div className="border border-gray-200 rounded-2xl p-6 bg-white relative overflow-hidden">
+                {/* Background Lottie Animation */}
+                <div className="absolute inset-0 opacity-30 pointer-events-none">
+                  <Lottie 
+                    animationData={chartBackgroundAnimation}
+                    loop={true}
+                    className="w-full h-full"
+                  />
                 </div>
-                
-                <div className="mb-4">
-                  <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                    Successful Workflows
-                  </span>
-                </div>
-                
-                <div className="relative h-72 bg-white">
-                  
-                  {/* Grid background */}
-                  <div className="absolute inset-0 mt-6 mb-6 ml-10 mr-4">
-                    <div className="h-full w-full grid grid-rows-9 grid-cols-6 border border-gray-200">
-                      {Array.from({ length: 54 }).map((_, i) => (
-                        <div key={i} className="border-r border-b border-gray-100"></div>
-                      ))}
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center">
+                      <BarChart3 className="w-5 h-5 text-blue-600 mr-2" />
+                      <h3 className="text-lg font-semibold text-gray-800">Workflow Performance</h3>
                     </div>
                   </div>
                   
-                  {/* Y-axis labels */}
-                  <div className="absolute left-0 top-6 bottom-6 flex flex-col justify-between text-xs text-gray-500">
-                    <span>180</span>
-                    <span>160</span>
-                    <span>140</span>
-                    <span>120</span>
-                    <span>100</span>
-                    <span>80</span>
-                    <span>60</span>
-                    <span>40</span>
-                    <span>20</span>
-                    <span>0</span>
+                  <div className="mb-4">
+                    <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      Successful Workflows
+                    </span>
                   </div>
                   
-                  {/* Chart bars */}
-                  <div className="absolute top-6 bottom-10 left-10 right-4 flex items-end justify-between px-4">
-                    {workflowData.map((item, index) => {
-                      const barHeight = (item.value / 180) * 100;
-                      return (
-                        <div key={item.month} className="flex flex-col items-center w-12 h-full justify-end">
-                          <div 
-                            className={`w-8 bg-blue-600 border border-blue-700 transition-all duration-1000 ease-out hover:bg-blue-700 cursor-pointer rounded-t-sm shadow-sm ${
-                              chartsLoaded ? 'opacity-100' : 'opacity-0'
-                            }`}
-                            style={{
-                              height: chartsLoaded ? `${Math.max(barHeight, 10)}%` : '0%',
-                              transitionDelay: `${index * 200}ms`,
-                              minHeight: '20px'
-                            }}
-                            onMouseEnter={(e) => {
-                              setHoveredBar(index);
-                              const rect = e.currentTarget.getBoundingClientRect();
-                              setTooltipPosition({ 
-                                x: rect.left + rect.width / 2, 
-                                y: rect.top 
-                              });
-                            }}
-                            onMouseLeave={() => setHoveredBar(null)}
-                          ></div>
-                        </div>
-                      );
-                    })}
+                  <div className="relative h-72 bg-white/80 backdrop-blur-sm rounded-lg">
+                    <Bar 
+                      data={barChartData} 
+                      options={barChartOptions}
+                      className="transition-all duration-1000"
+                    />
                   </div>
-                  
-                  {/* X-axis labels */}
-                  <div className="absolute bottom-0 left-10 right-4 flex justify-between px-4">
-                    {workflowData.map((item) => (
-                      <span key={item.month} className="text-xs text-gray-600 w-12 text-center">{item.month}</span>
-                    ))}
-                  </div>
-                  
-                  {/* Bar Chart Tooltip */}
-                  {hoveredBar !== null && workflowData[hoveredBar] && (
-                    <div 
-                      className="fixed bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full"
-                      style={{
-                        left: tooltipPosition.x,
-                        top: tooltipPosition.y - 10
-                      }}
-                    >
-                      <div className="text-center">
-                        <div className="font-semibold">{workflowData[hoveredBar].month}</div>
-                        <div>{workflowData[hoveredBar].value} workflows</div>
-                      </div>
-                      <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800"></div>
-                    </div>
-                  )}
                 </div>
               </div>
 
               {/* Error Trends Chart */}
-              <div className="border border-gray-200 rounded-2xl p-6 bg-white">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center">
-                    <TrendingUp className="w-5 h-5 text-green-600 mr-2" />
-                    <h3 className="text-lg font-semibold text-gray-800">Error Trends</h3>
-                  </div>
+              <div className="border border-gray-200 rounded-2xl p-6 bg-white relative overflow-hidden">
+                {/* Background Lottie Animation */}
+                <div className="absolute inset-0 opacity-20 pointer-events-none">
+                  <Lottie 
+                    animationData={chartBackgroundAnimation}
+                    loop={true}
+                    className="w-full h-full"
+                    style={{ filter: 'hue-rotate(120deg)' }}
+                  />
                 </div>
-                
-                <div className="mb-4">
-                  <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                    Error Count
-                  </span>
-                </div>
-                
-                <div className="relative h-72 bg-white">
-                  
-                  {/* Grid background */}
-                  <div className="absolute inset-0 mt-6 mb-6 ml-10 mr-4">
-                    <div className="h-full w-full grid grid-rows-9 grid-cols-6 border border-gray-200">
-                      {Array.from({ length: 54 }).map((_, i) => (
-                        <div key={i} className="border-r border-b border-gray-100"></div>
-                      ))}
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center">
+                      <TrendingUp className="w-5 h-5 text-green-600 mr-2" />
+                      <h3 className="text-lg font-semibold text-gray-800">Error Trends</h3>
                     </div>
                   </div>
                   
-                  {/* Y-axis labels */}
-                  <div className="absolute left-0 top-6 bottom-6 flex flex-col justify-between text-xs text-gray-500">
-                    <span>45</span>
-                    <span>40</span>
-                    <span>35</span>
-                    <span>30</span>
-                    <span>25</span>
-                    <span>20</span>
-                    <span>15</span>
-                    <span>10</span>
-                    <span>5</span>
-                    <span>0</span>
+                  <div className="mb-4">
+                    <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      Error Count
+                    </span>
                   </div>
                   
-                  {/* Chart area */}
-                  <div className="absolute top-6 bottom-10 left-10 right-4">
-                    {/* Line chart */}
-                    <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                      <defs>
-                        <linearGradient id="errorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="#10b981" stopOpacity="0.2" />
-                          <stop offset="100%" stopColor="#10b981" stopOpacity="0.05" />
-                        </linearGradient>
-                      </defs>
-                      
-                      {/* Filled area */}
-                      <path
-                        d="M 8.33,2.22 L 25,15.56 L 41.67,37.78 L 58.33,28.89 L 75,44.44 L 91.67,60 L 91.67,100 L 8.33,100 Z"
-                        fill="url(#errorGradient)"
-                        className={`transition-all duration-2000 ease-out ${
-                          chartsLoaded ? 'opacity-100' : 'opacity-0'
-                        }`}
-                      />
-                      
-                      {/* Line */}
-                      <path
-                        d="M 8.33,2.22 L 25,15.56 L 41.67,37.78 L 58.33,28.89 L 75,44.44 L 91.67,60"
-                        stroke="#10b981"
-                        strokeWidth="3"
-                        fill="none"
-                        className={`transition-all duration-2000 ease-out ${
-                          chartsLoaded ? 'opacity-100' : 'opacity-0'
-                        }`}
-                        style={{
-                          strokeDasharray: chartsLoaded ? 'none' : '300',
-                          strokeDashoffset: chartsLoaded ? '0' : '300'
-                        }}
-                      />
-                      
-                      {/* Data points */}
-                      {errorTrendData.map((point, index) => (
-                        <circle
-                          key={point.week}
-                          cx={point.x}
-                          cy={100 - ((point.value / 45) * 100)}
-                          r="3"
-                          fill="#10b981"
-                          className={`transition-all duration-1000 ease-out cursor-pointer ${
-                            chartsLoaded ? 'opacity-100' : 'opacity-0'
-                          }`}
-                          style={{ transitionDelay: `${index * 300 + 1000}ms` }}
-                          onMouseEnter={(e) => {
-                            setHoveredPoint(index);
-                            const relativeEl = e.currentTarget.closest('.relative') as HTMLElement;
-                            const svgEl = e.currentTarget.closest('svg') as SVGElement;
-                            if (relativeEl && svgEl) {
-                              const rect = relativeEl.getBoundingClientRect();
-                              const svgRect = svgEl.getBoundingClientRect();
-                              setTooltipPosition({ 
-                                x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
-                                y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
-                              });
-                            }
-                          }}
-                          onMouseLeave={() => setHoveredPoint(null)}
-                        />
-                      ))}
-                      
-                      {/* Invisible larger circles for easier hovering */}
-                      {errorTrendData.map((point, index) => (
-                        <circle
-                          key={`hover-${point.week}`}
-                          cx={point.x}
-                          cy={100 - ((point.value / 45) * 100)}
-                          r="10"
-                          fill="transparent"
-                          className="cursor-pointer"
-                          onMouseEnter={(e) => {
-                            setHoveredPoint(index);
-                            const relativeEl = e.currentTarget.closest('.relative') as HTMLElement;
-                            const svgEl = e.currentTarget.closest('svg') as SVGElement;
-                            if (relativeEl && svgEl) {
-                              const rect = relativeEl.getBoundingClientRect();
-                              const svgRect = svgEl.getBoundingClientRect();
-                              setTooltipPosition({ 
-                                x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
-                                y: svgRect.top + ((100 - (point.value / 45) * 100) / 100) * svgRect.height 
-                              });
-                            }
-                          }}
-                          onMouseLeave={() => setHoveredPoint(null)}
-                        />
-                      ))}
-                    </svg>
+                  <div className="relative h-72 bg-white/80 backdrop-blur-sm rounded-lg">
+                    <Line 
+                      data={lineChartData} 
+                      options={lineChartOptions}
+                      className="transition-all duration-1000"
+                    />
                   </div>
-                  
-                  {/* X-axis labels */}
-                  <div className="absolute bottom-0 left-10 right-4 flex justify-between px-4">
-                    {errorTrendData.map((item) => (
-                      <span key={item.week} className="text-xs text-gray-600 w-12 text-center">{item.week}</span>
-                    ))}
-                  </div>
-                  
-                  {/* Line Chart Tooltip */}
-                  {hoveredPoint !== null && errorTrendData[hoveredPoint] && (
-                    <div 
-                      className="fixed bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full"
-                      style={{
-                        left: tooltipPosition.x,
-                        top: tooltipPosition.y - 10
-                      }}
-                    >
-                      <div className="text-center">
-                        <div className="font-semibold">{errorTrendData[hoveredPoint].week}</div>
-                        <div>{errorTrendData[hoveredPoint].value} errors</div>
-                      </div>
-                      <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800"></div>
-                    </div>
-                  )}
                 </div>
               </div>
             </div>
