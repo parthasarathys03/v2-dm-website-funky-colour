@@ -213,17 +213,26 @@ export default function AIProPage() {
                 <div className="h-96 w-full flex items-center justify-center">
                   <div className="relative w-80 h-80">
                     {/* CSS Donut Chart */}
-                    <div 
-                      className="donut-chart cursor-pointer transform transition-transform duration-200 hover:scale-105"
-                      onClick={() => setShowChartDetails(!showChartDetails)}
-                    >
-                      <div className="slice critical"></div>
-                      <div className="slice high"></div>
-                      <div className="slice medium"></div>
-                      <div className="slice low"></div>
+                    <div className="donut-chart">
+                      <div 
+                        className="slice critical cursor-pointer hover:opacity-80 transition-opacity"
+                        onClick={() => setSelectedSegment(selectedSegment === 'Critical' ? null : 'Critical')}
+                      ></div>
+                      <div 
+                        className="slice high cursor-pointer hover:opacity-80 transition-opacity"
+                        onClick={() => setSelectedSegment(selectedSegment === 'High' ? null : 'High')}
+                      ></div>
+                      <div 
+                        className="slice medium cursor-pointer hover:opacity-80 transition-opacity"
+                        onClick={() => setSelectedSegment(selectedSegment === 'Medium' ? null : 'Medium')}
+                      ></div>
+                      <div 
+                        className="slice low cursor-pointer hover:opacity-80 transition-opacity"
+                        onClick={() => setSelectedSegment(selectedSegment === 'Low' ? null : 'Low')}
+                      ></div>
                       
                       {/* Center Text */}
-                      <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                         <div className="text-center">
                           <div className="text-2xl font-bold text-gray-800">120</div>
                           <div className="text-sm text-gray-600">Total Errors</div>
@@ -233,42 +242,53 @@ export default function AIProPage() {
                   </div>
                 </div>
                 
-                {/* Chart Details Modal/Overlay */}
-                {showChartDetails && (
+                {/* Individual Segment Details */}
+                {selectedSegment && (
                   <div className="mt-6 bg-gray-50 rounded-xl p-6 border border-gray-200">
-                    <div className="flex justify-between items-center mb-4">
-                      <h3 className="text-lg font-semibold text-gray-800">Error Details by Severity</h3>
-                      <button 
-                        onClick={() => setShowChartDetails(false)}
-                        className="text-gray-500 hover:text-gray-700 text-xl"
-                      >
-                        ×
-                      </button>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {chartData.map((item, index) => (
-                        <div key={item.name} className="bg-white rounded-lg p-4 border border-gray-200">
-                          <div className="flex items-center mb-2">
-                            <div 
-                              className="w-4 h-4 rounded-full mr-3"
-                              style={{ backgroundColor: item.color }}
-                            ></div>
-                            <span className="font-semibold text-gray-800">{item.name}</span>
+                    {(() => {
+                      const item = chartData.find(data => data.name === selectedSegment);
+                      return (
+                        <div>
+                          <div className="flex justify-between items-center mb-4">
+                            <div className="flex items-center">
+                              <div 
+                                className="w-6 h-6 rounded-full mr-3"
+                                style={{ backgroundColor: item.color }}
+                              ></div>
+                              <h3 className="text-xl font-bold text-gray-800">{item.name} Errors</h3>
+                            </div>
+                            <button 
+                              onClick={() => setSelectedSegment(null)}
+                              className="text-gray-500 hover:text-gray-700 text-xl"
+                            >
+                              ×
+                            </button>
                           </div>
-                          <div className="space-y-1">
-                            <div className="text-sm text-gray-600">
-                              <span className="font-medium">Count:</span> {item.count} errors
-                            </div>
-                            <div className="text-sm text-gray-600">
-                              <span className="font-medium">Percentage:</span> {item.percentage}
-                            </div>
-                            <div className="text-sm text-gray-600">
-                              <span className="font-medium">Stage:</span> {item.stage}
+                          <div className="bg-white rounded-lg p-6 border border-gray-200">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                              <div className="text-center">
+                                <div className="text-3xl font-bold mb-2" style={{ color: item.color }}>
+                                  {item.count}
+                                </div>
+                                <div className="text-gray-600">Error Count</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-3xl font-bold mb-2" style={{ color: item.color }}>
+                                  {item.percentage}
+                                </div>
+                                <div className="text-gray-600">Of Total</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-lg font-semibold mb-2 text-gray-800">
+                                  {item.stage}
+                                </div>
+                                <div className="text-gray-600">Current Stage</div>
+                              </div>
                             </div>
                           </div>
                         </div>
-                      ))}
-                    </div>
+                      );
+                    })()}
                   </div>
                 )}
                 
@@ -360,8 +380,16 @@ export default function AIProPage() {
           z-index: 1;
         }
         
-        .donut-chart:hover {
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        .slice {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          z-index: 2;
+        }
+        
+        .slice:hover {
+          filter: brightness(1.1);
         }
       `}</style>
     </div>
