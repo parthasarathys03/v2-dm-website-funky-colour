@@ -1,0 +1,117 @@
+Build a modern landing page for DecisionMindAI with TailwindCSS, Lucide icons, and Chart.js.
+
+The page should have a futuristic dark theme with glowing borders, gradients, and smooth animations (floating, fade-in, glassmorphism).
+ 
+Sections needed:
+ 
+Auto Identify Errors in Logs/Tickets → A textarea to paste logs, a button to analyze, and a panel that:
+ 
+Detects errors, warnings, exceptions, HTTP/ORA codes.
+ 
+Displays top error codes, frequent exceptions, and likely root causes.
+ 
+Shows a severity distribution chart (doughnut, Chart.js).
+ 
+Workflow Orchestration (Harness-style) → A pipeline UI with stages (Source → Build → Deploy → Verify).
+ 
+Buttons: Run Pipeline, Simulate Failure.
+ 
+Show a live log panel with timestamps.
+ 
+Add quality gates (Unit Tests, Security Scan, SLO Check).
+ 
+Reports Dashboard → Harness-like dashboard with:
+ 
+KPI cards (Incidents, MTTR, Error Rate).
+ 
+Two charts: Bar chart for Incidents by Severity, Line chart for Error Rate Trend.
+ 
+The header should have navigation links to each section and a CTA button “Schedule a Demo”.
+
+Footer should have copyright text.
+ 
+Make it fully responsive, production-ready, and use only TailwindCSS (via CDN), Chart.js, and Lucide icons.
+
+Build a futuristic landing page for DecisionMindAI using TailwindCSS, Lucide icons, Chart.js, Framer Motion (for smooth animations), and Lottie animations (for GIF/video-like effects).
+ 
+🔹 Design Style:
+ 
+Dark, neon, and glassmorphism theme (space-blue background, glowing borders, gradients).
+ 
+Smooth animations for section entry (slide-up, fade-in, floating).
+ 
+Interactive hover states with glow effects.
+ 
+Add animated particles background (like stars or neural network pulses).
+ 
+Use Lottie animations or looping video/GIF placeholders to illustrate features.
+ 
+🔹 Sections:
+ 
+Auto Identify Errors in Logs/Tickets
+ 
+Textarea to paste logs, Analyze button.
+ 
+Animated dashboard card that “types” findings line by line.
+ 
+Severity distribution chart (doughnut, Chart.js) that animates when loaded.
+ 
+Add a looping animation of error detection (Lottie).
+ 
+Workflow Orchestration (Harness-style)
+ 
+Animated pipeline stages (Source → Build → Deploy → Verify) with glowing transitions.
+ 
+Run Pipeline button triggers animated flow with progress bar.
+ 
+Simulate Failure should shake the failed stage with a red glow.
+ 
+Add animated icons (e.g., gears turning, cloud deploy animation).
+ 
+Reports Dashboard with Charts
+ 
+KPI cards with animated counters (counting up).
+ 
+Charts (Bar + Line, Chart.js) with smooth draw animations.
+ 
+Animated Lottie chart GIF overlay in the background.
+ 
+🔹 Header & Footer:
+ 
+Sticky header with glowing hover nav links.
+ 
+Call-to-Action button “Schedule a Demo” with pulse animation.
+ 
+Footer with subtle gradient animation.
+ 
+Make it fully responsive, production-ready, and highly interactive — with animations that feel like Harness + futuristic AI dashboards.
+
+i need to change the entire theme background become whit e, if any words present in white color it will changed into balck , then error severity distribuation entire component can be present parallely to ai analysis results components
+
+h2 headlines are present in white thats also i need in black color because it merge with backgound white color so change thats also
+ 
+Live System Logs
+AI Analysis Results
+Error Severity Distribution
+change this word also balck
+Source
+Build
+Deploy
+Verify
+change this word also balck
+2847
++12%
+142ms
+-23%
+99%
++5%
+23
+-18%
+Need to Change in Black
+Workflow Performance
+Error Trends
+Grey Color words need to Change Black Color
+the header decision logo can be seen separately with borders i need to merge with backgound olor not seprately it will shown
+i dont need becakground animated thing
+i need to Change H1 headlines in Hex Color
+ 
