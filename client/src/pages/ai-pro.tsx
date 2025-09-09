@@ -48,6 +48,9 @@ export default function AIProPage() {
   const [currentStage, setCurrentStage] = useState(0);
   const [pipelineStatus, setPipelineStatus] = useState('idle'); // idle, running, success, failed
   const [simulateFailure, setSimulateFailure] = useState(false);
+  const [failureAnimation, setFailureAnimation] = useState(false);
+  const [failureStage, setFailureStage] = useState(-1);
+  const [failureMessage, setFailureMessage] = useState('');
   const [chartsLoaded, setChartsLoaded] = useState(true);
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
   const [hoveredPoint, setHoveredPoint] = useState<number | null>(null);
@@ -589,9 +592,43 @@ export default function AIProPage() {
   };
 
   const handleSimulateFailure = () => {
-    setPipelineRunning(false);
-    setCurrentStage(Math.floor(Math.random() * pipelineStages.length)); // Random failure stage
-    setPipelineStatus('failed');
+    setPipelineRunning(true);
+    setPipelineStatus('running');
+    setCurrentStage(0);
+    setFailureAnimation(false);
+    setFailureMessage('');
+    
+    // Define stage-specific error messages
+    const stageErrors = [
+      "🔴 Data Collection Failed: Database connection timeout after 30s",
+      "🔴 AI Analysis Failed: Model inference error - insufficient GPU memory", 
+      "🔴 Pattern Recognition Failed: Neural network training diverged",
+      "🔴 Report Generation Failed: Template rendering exception",
+      "🔴 Quality Assurance Failed: Validation checks detected 15 critical issues",
+      "🔴 Deployment Failed: Container registry authentication error"
+    ];
+    
+    // Progress through stages with timed failures
+    let currentStageIndex = 0;
+    const stageInterval = setInterval(() => {
+      if (currentStageIndex === 2) { // Fail at Pattern Recognition (stage 3)
+        clearInterval(stageInterval);
+        setFailureStage(currentStageIndex);
+        setFailureMessage(stageErrors[currentStageIndex]);
+        setPipelineStatus('failed');
+        setPipelineRunning(false);
+        setFailureAnimation(true);
+        
+        // Reset failure animation after shake
+        setTimeout(() => {
+          setFailureAnimation(false);
+        }, 2000);
+        return;
+      }
+      
+      setCurrentStage(currentStageIndex + 1);
+      currentStageIndex++;
+    }, 1500);
   };
 
   const getCurrentTime = () => {
@@ -824,7 +861,7 @@ export default function AIProPage() {
                   const IconComponent = stage.icon;
                   const isActive = pipelineRunning && currentStage >= index;
                   const isCompleted = pipelineStatus === 'success' || (pipelineRunning && currentStage > index);
-                  const isFailed = pipelineStatus === 'failed' && currentStage === index;
+                  const isFailed = pipelineStatus === 'failed' && (failureStage === index || (failureStage < 0 && currentStage === index));
                   
                   return (
                     <div key={stage.name} className="flex items-center">
@@ -919,8 +956,8 @@ export default function AIProPage() {
                     </div>
                   )}
                   {pipelineStatus === 'failed' && (
-                    <div className="text-red-600 font-semibold">
-                      ❌ Pipeline failed at {pipelineStages[currentStage]?.name} stage
+                    <div className={`text-red-600 font-semibold ${failureAnimation ? 'animate-bounce' : ''}`}>
+                      {failureMessage || `❌ Pipeline failed at ${pipelineStages[failureStage >= 0 ? failureStage : currentStage]?.name} stage`}
                     </div>
                   )}
                 </div>
