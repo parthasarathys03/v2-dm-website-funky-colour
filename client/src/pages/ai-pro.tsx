@@ -1388,6 +1388,71 @@ export default function AIProPage() {
         </div>
       </section>
 
+      {/* Footer Section */}
+      <footer className="bg-gray-900 text-white py-16">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            
+            {/* Main Footer Content */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+              
+              {/* DecisionMinds Logo and Description */}
+              <div className="md:col-span-1">
+                <div className="flex items-center mb-4">
+                  <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mr-3">
+                    <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">DecisionMinds</h3>
+                </div>
+                <p className="text-gray-400 text-sm leading-relaxed">Revolutionary AI-powered platform for intelligent decision making.</p>
+              </div>
+
+              {/* Product Links */}
+              <div>
+                <h4 className="text-lg font-semibold text-white mb-4">Product</h4>
+                <ul className="space-y-3">
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Features</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Workflows</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Analytics</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Security</a></li>
+                </ul>
+              </div>
+
+              {/* Company Links */}
+              <div>
+                <h4 className="text-lg font-semibold text-white mb-4">Company</h4>
+                <ul className="space-y-3">
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">About</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Careers</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Contact</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Blog</a></li>
+                </ul>
+              </div>
+
+              {/* Support Links */}
+              <div>
+                <h4 className="text-lg font-semibold text-white mb-4">Support</h4>
+                <ul className="space-y-3">
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Documentation</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Help Center</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Community</a></li>
+                  <li><a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">Status</a></li>
+                </ul>
+              </div>
+
+            </div>
+
+            {/* Copyright */}
+            <div className="border-t border-gray-800 pt-8">
+              <p className="text-center text-gray-400 text-sm">© 2024 DecisionMinds. All rights reserved.</p>
+            </div>
+
+          </div>
+        </div>
+      </footer>
+
       <style>{`
         @keyframes slideInLeft {
           from {
