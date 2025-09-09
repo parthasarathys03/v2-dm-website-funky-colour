@@ -788,9 +788,6 @@ export default function AIProPage() {
                       {/* Center Statistics */}
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                         <div className="text-center">
-                          <div className="text-3xl font-bold text-gray-800 mb-1">100</div>
-                          <div className="text-sm text-gray-600">Total Errors</div>
-                          <div className="w-16 h-0.5 bg-blue-500 mx-auto mt-2"></div>
                           {chartAnimated && (
                             <div className="text-xs text-green-600 mt-2 animate-fade-in">
                               ✓ Analysis Complete
