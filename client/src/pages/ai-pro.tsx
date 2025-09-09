@@ -581,17 +581,20 @@ export default function AIProPage() {
               
               {/* Workflow Performance Chart */}
               <div className="border border-gray-200 rounded-2xl p-6 bg-white">
-                <div className="flex items-center mb-6">
-                  <BarChart3 className="w-5 h-5 text-blue-600 mr-2" />
-                  <h3 className="text-lg font-semibold text-gray-800">Workflow Performance</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center">
+                    <BarChart3 className="w-5 h-5 text-blue-600 mr-2" />
+                    <h3 className="text-lg font-semibold text-gray-800">Workflow Performance</h3>
+                  </div>
+                </div>
+                
+                <div className="mb-4">
+                  <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                    Successful Workflows
+                  </span>
                 </div>
                 
                 <div className="relative h-72 bg-white">
-                  <div className="absolute top-2 right-2">
-                    <span className="bg-blue-500 text-white px-2 py-1 rounded text-xs font-medium">
-                      Successful Workflows
-                    </span>
-                  </div>
                   
                   {/* Grid background */}
                   <div className="absolute inset-0 mt-6 mb-6 ml-10 mr-4">
@@ -674,17 +677,20 @@ export default function AIProPage() {
 
               {/* Error Trends Chart */}
               <div className="border border-gray-200 rounded-2xl p-6 bg-white">
-                <div className="flex items-center mb-6">
-                  <TrendingUp className="w-5 h-5 text-green-600 mr-2" />
-                  <h3 className="text-lg font-semibold text-gray-800">Error Trends</h3>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center">
+                    <TrendingUp className="w-5 h-5 text-green-600 mr-2" />
+                    <h3 className="text-lg font-semibold text-gray-800">Error Trends</h3>
+                  </div>
+                </div>
+                
+                <div className="mb-4">
+                  <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                    Error Count
+                  </span>
                 </div>
                 
                 <div className="relative h-72 bg-white">
-                  <div className="absolute top-2 right-2">
-                    <span className="bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">
-                      Error Count
-                    </span>
-                  </div>
                   
                   {/* Grid background */}
                   <div className="absolute inset-0 mt-6 mb-6 ml-10 mr-4">
