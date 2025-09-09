@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import NudgeLandingPage from "@/pages/nudge-landing";
 import Success4Page from "@/pages/success4";
 import FinstraPage from "@/pages/finstra";
-import AIProductionPage from "@/pages/ai-production";
+import AIProPage from "@/pages/ai-pro";
 import AgenticAIPage from "@/pages/agentic-ai";
 import ModelTuningPage from "@/pages/model-tuning";
 import AskIQPage from "@/pages/askiq";
@@ -16,7 +16,7 @@ function App() {
         <Route path="/" element={<NudgeLandingPage />} />
         <Route path="/success4" element={<Success4Page />} />
         <Route path="/finstra" element={<FinstraPage />} />
-        <Route path="/ai-production" element={<AIProductionPage />} />
+        <Route path="/ai-pro" element={<AIProPage />} />
         <Route path="/agentic-ai" element={<AgenticAIPage />} />
         <Route path="/model-tuning" element={<ModelTuningPage />} />
         <Route path="/askiq" element={<AskIQPage />} />
