@@ -32,6 +32,9 @@ export default function AIProPage() {
   const [pipelineStatus, setPipelineStatus] = useState('idle'); // idle, running, success, failed
   const [simulateFailure, setSimulateFailure] = useState(false);
   const [chartsLoaded, setChartsLoaded] = useState(false);
+  const [hoveredBar, setHoveredBar] = useState(null);
+  const [hoveredPoint, setHoveredPoint] = useState(null);
+  const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
 
   const workflowData = [
     { month: 'Jan', value: 120, height: '60%' },
@@ -607,9 +610,20 @@ export default function AIProPage() {
                   <div className="ml-8 mr-4 mt-8 mb-8 h-full flex items-end justify-between space-x-2">
                     {workflowData.map((item, index) => (
                       <div key={item.month} className="flex flex-col items-center flex-1">
-                        <div className="relative w-full max-w-12 h-40 bg-gray-100 rounded-t">
+                        <div 
+                          className="relative w-full max-w-12 h-40 bg-gray-100 rounded-t cursor-pointer"
+                          onMouseEnter={(e) => {
+                            setHoveredBar(index);
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            setTooltipPosition({ 
+                              x: rect.left + rect.width / 2, 
+                              y: rect.top 
+                            });
+                          }}
+                          onMouseLeave={() => setHoveredBar(null)}
+                        >
                           <div 
-                            className={`absolute bottom-0 w-full bg-blue-500 rounded-t transition-all duration-1000 ease-out ${
+                            className={`absolute bottom-0 w-full bg-blue-500 rounded-t transition-all duration-1000 ease-out hover:bg-blue-600 ${
                               chartsLoaded ? 'opacity-100' : 'opacity-0'
                             }`}
                             style={{
@@ -622,6 +636,23 @@ export default function AIProPage() {
                       </div>
                     ))}
                   </div>
+                  
+                  {/* Bar Chart Tooltip */}
+                  {hoveredBar !== null && (
+                    <div 
+                      className="fixed bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full"
+                      style={{
+                        left: tooltipPosition.x,
+                        top: tooltipPosition.y - 10
+                      }}
+                    >
+                      <div className="text-center">
+                        <div className="font-semibold">{workflowData[hoveredBar].month}</div>
+                        <div>{workflowData[hoveredBar].value} workflows</div>
+                      </div>
+                      <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800"></div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -702,10 +733,42 @@ export default function AIProPage() {
                           cy={100 - (point.value / 45) * 88}
                           r="2"
                           fill="#10b981"
-                          className={`transition-all duration-1000 ease-out ${
+                          className={`transition-all duration-1000 ease-out cursor-pointer hover:r-3 ${
                             chartsLoaded ? 'opacity-100' : 'opacity-0'
                           }`}
                           style={{ transitionDelay: `${index * 300 + 1000}ms` }}
+                          onMouseEnter={(e) => {
+                            setHoveredPoint(index);
+                            const rect = e.currentTarget.closest('.relative').getBoundingClientRect();
+                            const svgRect = e.currentTarget.closest('svg').getBoundingClientRect();
+                            setTooltipPosition({ 
+                              x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
+                              y: svgRect.top + ((100 - (point.value / 45) * 88) / 100) * svgRect.height 
+                            });
+                          }}
+                          onMouseLeave={() => setHoveredPoint(null)}
+                        />
+                      ))}
+                      
+                      {/* Invisible larger circles for easier hovering */}
+                      {errorTrendData.map((point, index) => (
+                        <circle
+                          key={`hover-${point.week}`}
+                          cx={point.x}
+                          cy={100 - (point.value / 45) * 88}
+                          r="8"
+                          fill="transparent"
+                          className="cursor-pointer"
+                          onMouseEnter={(e) => {
+                            setHoveredPoint(index);
+                            const rect = e.currentTarget.closest('.relative').getBoundingClientRect();
+                            const svgRect = e.currentTarget.closest('svg').getBoundingClientRect();
+                            setTooltipPosition({ 
+                              x: svgRect.left + (parseFloat(point.x) / 100) * svgRect.width, 
+                              y: svgRect.top + ((100 - (point.value / 45) * 88) / 100) * svgRect.height 
+                            });
+                          }}
+                          onMouseLeave={() => setHoveredPoint(null)}
                         />
                       ))}
                     </svg>
@@ -717,6 +780,23 @@ export default function AIProPage() {
                       <span key={item.week}>{item.week}</span>
                     ))}
                   </div>
+                  
+                  {/* Line Chart Tooltip */}
+                  {hoveredPoint !== null && (
+                    <div 
+                      className="fixed bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium z-50 pointer-events-none transform -translate-x-1/2 -translate-y-full"
+                      style={{
+                        left: tooltipPosition.x,
+                        top: tooltipPosition.y - 10
+                      }}
+                    >
+                      <div className="text-center">
+                        <div className="font-semibold">{errorTrendData[hoveredPoint].week}</div>
+                        <div>{errorTrendData[hoveredPoint].value} errors</div>
+                      </div>
+                      <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800"></div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
