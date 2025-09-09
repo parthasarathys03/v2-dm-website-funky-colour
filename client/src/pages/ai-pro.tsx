@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from "@/components/Header";
-import { FileText, Triangle, Bot, BarChart3, PieChart } from "lucide-react";
+import { FileText, Triangle, Bot, BarChart3, PieChart, GitBranch, Wrench, Rocket, CheckCircle, Play, AlertTriangle, ArrowRight } from "lucide-react";
 // Removed recharts import due to component issues
 
 export default function AIProPage() {
@@ -27,6 +27,17 @@ export default function AIProPage() {
   const [newAnalysisAnimation, setNewAnalysisAnimation] = useState('');
   const [selectedSegment, setSelectedSegment] = useState(null);
   const [showChartDetails, setShowChartDetails] = useState(false);
+  const [pipelineRunning, setPipelineRunning] = useState(false);
+  const [currentStage, setCurrentStage] = useState(0);
+  const [pipelineStatus, setPipelineStatus] = useState('idle'); // idle, running, success, failed
+  const [simulateFailure, setSimulateFailure] = useState(false);
+
+  const pipelineStages = [
+    { name: 'Source', subtitle: 'Git Checkout', icon: GitBranch, color: 'text-blue-600' },
+    { name: 'Build', subtitle: 'Compile & Test', icon: Wrench, color: 'text-orange-600' },
+    { name: 'Deploy', subtitle: 'Production', icon: Rocket, color: 'text-purple-600' },
+    { name: 'Verify', subtitle: 'Health Check', icon: CheckCircle, color: 'text-green-600' }
+  ];
 
   const chartData = [
     { name: 'Critical', value: 15, percentage: '12.5%', stage: 'Immediate Action Required', color: '#ef4444', count: 15 },
@@ -96,6 +107,34 @@ export default function AIProPage() {
       clearInterval(analysisInterval);
     };
   }, []);
+
+  const runPipeline = () => {
+    setPipelineRunning(true);
+    setCurrentStage(0);
+    setPipelineStatus('running');
+    
+    const stageInterval = setInterval(() => {
+      setCurrentStage(prev => {
+        if (prev >= pipelineStages.length - 1) {
+          clearInterval(stageInterval);
+          setPipelineRunning(false);
+          if (simulateFailure) {
+            setPipelineStatus('failed');
+            setSimulateFailure(false);
+          } else {
+            setPipelineStatus('success');
+          }
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 1500);
+  };
+
+  const handleSimulateFailure = () => {
+    setSimulateFailure(true);
+    runPipeline();
+  };
 
   const getCurrentTime = () => {
     return new Date().toLocaleTimeString();
@@ -311,6 +350,133 @@ export default function AIProPage() {
                     <span className="text-gray-600">Low</span>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Workflow Orchestration Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+              {/* Header */}
+              <div className="text-center mb-12">
+                <h2 className="text-4xl font-bold text-blue-600 mb-4">Workflow Orchestration</h2>
+                <p className="text-lg text-gray-600">Pipeline automation with intelligent monitoring</p>
+              </div>
+
+              {/* Pipeline Stages */}
+              <div className="flex items-center justify-center mb-12 space-x-8">
+                {pipelineStages.map((stage, index) => {
+                  const IconComponent = stage.icon;
+                  const isActive = pipelineRunning && currentStage >= index;
+                  const isCompleted = pipelineStatus === 'success' || (pipelineRunning && currentStage > index);
+                  const isFailed = pipelineStatus === 'failed' && currentStage === index;
+                  
+                  return (
+                    <div key={stage.name} className="flex items-center">
+                      {/* Stage Box */}
+                      <div className={`
+                        bg-white rounded-2xl p-6 border-2 transition-all duration-500 min-w-[140px]
+                        ${isActive ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}
+                        ${isCompleted ? 'border-green-500 bg-green-50' : ''}
+                        ${isFailed ? 'border-red-500 bg-red-50' : ''}
+                      `}>
+                        <div className="text-center">
+                          <IconComponent className={`
+                            w-8 h-8 mx-auto mb-3 transition-colors duration-500
+                            ${isActive ? 'text-blue-600 animate-pulse' : ''}
+                            ${isCompleted ? 'text-green-600' : ''}
+                            ${isFailed ? 'text-red-600' : stage.color}
+                          `} />
+                          <div className="font-semibold text-gray-800 mb-1">{stage.name}</div>
+                          <div className="text-sm text-gray-600">{stage.subtitle}</div>
+                          
+                          {/* Status Indicator */}
+                          {isActive && (
+                            <div className="mt-2">
+                              <div className="w-2 h-2 bg-blue-500 rounded-full mx-auto animate-pulse"></div>
+                            </div>
+                          )}
+                          {isCompleted && !isFailed && (
+                            <div className="mt-2">
+                              <CheckCircle className="w-4 h-4 text-green-500 mx-auto" />
+                            </div>
+                          )}
+                          {isFailed && (
+                            <div className="mt-2">
+                              <AlertTriangle className="w-4 h-4 text-red-500 mx-auto" />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      
+                      {/* Arrow */}
+                      {index < pipelineStages.length - 1 && (
+                        <ArrowRight className={`
+                          w-6 h-6 mx-4 transition-colors duration-500
+                          ${currentStage > index ? 'text-green-500' : 'text-gray-400'}
+                        `} />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Status Message */}
+              {pipelineStatus !== 'idle' && (
+                <div className="text-center mb-8">
+                  {pipelineStatus === 'running' && (
+                    <div className="text-blue-600 font-semibold">
+                      🔄 Pipeline running... Currently at {pipelineStages[currentStage]?.name} stage
+                    </div>
+                  )}
+                  {pipelineStatus === 'success' && (
+                    <div className="text-green-600 font-semibold">
+                      ✅ Pipeline completed successfully!
+                    </div>
+                  )}
+                  {pipelineStatus === 'failed' && (
+                    <div className="text-red-600 font-semibold">
+                      ❌ Pipeline failed at {pipelineStages[currentStage]?.name} stage
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex justify-center space-x-4">
+                <button
+                  onClick={runPipeline}
+                  disabled={pipelineRunning}
+                  className={`
+                    flex items-center px-6 py-3 rounded-lg font-semibold transition-all duration-200
+                    ${pipelineRunning 
+                      ? 'bg-gray-400 cursor-not-allowed' 
+                      : 'bg-blue-600 hover:bg-blue-700 transform hover:scale-105'
+                    } text-white
+                  `}
+                >
+                  <Play className="w-5 h-5 mr-2" />
+                  {pipelineRunning ? 'Running...' : 'Run Pipeline'}
+                </button>
+                
+                <button
+                  onClick={handleSimulateFailure}
+                  disabled={pipelineRunning}
+                  className={`
+                    flex items-center px-6 py-3 rounded-lg font-semibold transition-all duration-200
+                    ${pipelineRunning 
+                      ? 'bg-gray-400 cursor-not-allowed' 
+                      : 'bg-red-600 hover:bg-red-700 transform hover:scale-105'
+                    } text-white
+                  `}
+                >
+                  <AlertTriangle className="w-5 h-5 mr-2" />
+                  Simulate Failure
+                </button>
               </div>
             </div>
           </div>
