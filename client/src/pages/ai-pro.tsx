@@ -31,6 +31,25 @@ export default function AIProPage() {
   const [currentStage, setCurrentStage] = useState(0);
   const [pipelineStatus, setPipelineStatus] = useState('idle'); // idle, running, success, failed
   const [simulateFailure, setSimulateFailure] = useState(false);
+  const [chartsLoaded, setChartsLoaded] = useState(false);
+
+  const workflowData = [
+    { month: 'Jan', value: 120, height: '60%' },
+    { month: 'Feb', value: 135, height: '67.5%' },
+    { month: 'Mar', value: 145, height: '72.5%' },
+    { month: 'Apr', value: 130, height: '65%' },
+    { month: 'May', value: 160, height: '80%' },
+    { month: 'Jun', value: 165, height: '82.5%' }
+  ];
+
+  const errorTrendData = [
+    { week: 'Week 1', value: 44, x: '8.33%' },
+    { week: 'Week 2', value: 38, x: '25%' },
+    { week: 'Week 3', value: 28, x: '41.67%' },
+    { week: 'Week 4', value: 32, x: '58.33%' },
+    { week: 'Week 5', value: 25, x: '75%' },
+    { week: 'Week 6', value: 18, x: '91.67%' }
+  ];
 
   const pipelineStages = [
     { name: 'Source', subtitle: 'Git Checkout', icon: GitBranch, color: 'text-blue-600' },
@@ -106,6 +125,14 @@ export default function AIProPage() {
       clearInterval(logInterval);
       clearInterval(analysisInterval);
     };
+  }, []);
+
+  useEffect(() => {
+    // Trigger chart animations after a delay
+    const timer = setTimeout(() => {
+      setChartsLoaded(true);
+    }, 500);
+    return () => clearTimeout(timer);
   }, []);
 
   const runPipeline = () => {
@@ -535,6 +562,161 @@ export default function AIProPage() {
                   </div>
                   <div className="text-3xl font-bold text-gray-900 mb-1">23</div>
                   <div className="text-gray-600 text-sm">Active Errors</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Charts Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              
+              {/* Workflow Performance Chart */}
+              <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+                <div className="flex items-center mb-6">
+                  <BarChart3 className="w-6 h-6 text-blue-600 mr-3" />
+                  <h3 className="text-xl font-bold text-gray-800">Workflow Performance</h3>
+                </div>
+                
+                <div className="relative h-64 bg-white rounded-xl p-4 border border-gray-200">
+                  <div className="absolute top-4 right-4">
+                    <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-lg text-sm font-medium">
+                      Successful Workflows
+                    </span>
+                  </div>
+                  
+                  {/* Y-axis labels */}
+                  <div className="absolute left-2 top-4 bottom-8 flex flex-col justify-between text-xs text-gray-500">
+                    <span>180</span>
+                    <span>160</span>
+                    <span>140</span>
+                    <span>120</span>
+                    <span>100</span>
+                    <span>80</span>
+                    <span>60</span>
+                    <span>40</span>
+                    <span>20</span>
+                    <span>0</span>
+                  </div>
+                  
+                  {/* Chart bars */}
+                  <div className="ml-8 mr-4 mt-8 mb-8 h-full flex items-end justify-between space-x-2">
+                    {workflowData.map((item, index) => (
+                      <div key={item.month} className="flex flex-col items-center flex-1">
+                        <div className="relative w-full max-w-12 h-40 bg-gray-100 rounded-t">
+                          <div 
+                            className={`absolute bottom-0 w-full bg-blue-500 rounded-t transition-all duration-1000 ease-out ${
+                              chartsLoaded ? 'opacity-100' : 'opacity-0'
+                            }`}
+                            style={{
+                              height: chartsLoaded ? item.height : '0%',
+                              transitionDelay: `${index * 200}ms`
+                            }}
+                          ></div>
+                        </div>
+                        <span className="text-xs text-gray-600 mt-2">{item.month}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Error Trends Chart */}
+              <div className="border-2 border-blue-200 rounded-3xl p-8 bg-gray-50">
+                <div className="flex items-center mb-6">
+                  <TrendingUp className="w-6 h-6 text-green-600 mr-3" />
+                  <h3 className="text-xl font-bold text-gray-800">Error Trends</h3>
+                </div>
+                
+                <div className="relative h-64 bg-white rounded-xl p-4 border border-gray-200">
+                  <div className="absolute top-4 right-4">
+                    <span className="bg-green-100 text-green-800 px-3 py-1 rounded-lg text-sm font-medium">
+                      Error Count
+                    </span>
+                  </div>
+                  
+                  {/* Y-axis labels */}
+                  <div className="absolute left-2 top-4 bottom-8 flex flex-col justify-between text-xs text-gray-500">
+                    <span>45</span>
+                    <span>40</span>
+                    <span>35</span>
+                    <span>30</span>
+                    <span>25</span>
+                    <span>20</span>
+                    <span>15</span>
+                    <span>10</span>
+                    <span>5</span>
+                  </div>
+                  
+                  {/* Chart area */}
+                  <div className="ml-8 mr-4 mt-8 mb-8 h-full relative">
+                    {/* Grid lines */}
+                    <div className="absolute inset-0 grid grid-rows-9 opacity-20">
+                      {Array.from({ length: 9 }).map((_, i) => (
+                        <div key={i} className="border-t border-gray-300"></div>
+                      ))}
+                    </div>
+                    
+                    {/* Line chart */}
+                    <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="errorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="#10b981" stopOpacity="0.3" />
+                          <stop offset="100%" stopColor="#10b981" stopOpacity="0.1" />
+                        </linearGradient>
+                      </defs>
+                      
+                      {/* Filled area */}
+                      <path
+                        d="M 8.33,12 L 25,26 L 41.67,44 L 58.33,38 L 75,50 L 91.67,64 L 91.67,100 L 8.33,100 Z"
+                        fill="url(#errorGradient)"
+                        className={`transition-all duration-2000 ease-out ${
+                          chartsLoaded ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                      
+                      {/* Line */}
+                      <path
+                        d="M 8.33,12 L 25,26 L 41.67,44 L 58.33,38 L 75,50 L 91.67,64"
+                        stroke="#10b981"
+                        strokeWidth="2"
+                        fill="none"
+                        className={`transition-all duration-2000 ease-out ${
+                          chartsLoaded ? 'opacity-100' : 'opacity-0'
+                        }`}
+                        style={{
+                          strokeDasharray: chartsLoaded ? 'none' : '300',
+                          strokeDashoffset: chartsLoaded ? '0' : '300'
+                        }}
+                      />
+                      
+                      {/* Data points */}
+                      {errorTrendData.map((point, index) => (
+                        <circle
+                          key={point.week}
+                          cx={point.x}
+                          cy={100 - (point.value / 45) * 88}
+                          r="2"
+                          fill="#10b981"
+                          className={`transition-all duration-1000 ease-out ${
+                            chartsLoaded ? 'opacity-100' : 'opacity-0'
+                          }`}
+                          style={{ transitionDelay: `${index * 300 + 1000}ms` }}
+                        />
+                      ))}
+                    </svg>
+                  </div>
+                  
+                  {/* X-axis labels */}
+                  <div className="ml-8 mr-4 flex justify-between text-xs text-gray-600">
+                    {errorTrendData.map((item) => (
+                      <span key={item.week}>{item.week}</span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
