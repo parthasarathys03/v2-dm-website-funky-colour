@@ -1398,14 +1398,23 @@ export default function AIProPage() {
               
               {/* Left Side - Logo and Description */}
               <div>
-                <div className="mb-6">
-                  <h3 className="text-2xl font-bold mb-2 flex items-center">
-                    <span className="text-blue-600">d</span>
-                    <span className="text-orange-500">∞</span>
-                    <span className="text-blue-600">cision</span>
-                    <span className="text-orange-500">minds</span>
-                    <span className="text-gray-600 text-sm ml-1">®</span>
-                  </h3>
+                <div className="mb-6 flex items-center">
+                  <img
+                    src="https://www.decisionminds.com/assets/img/decision-minds-logo.png"
+                    alt="Decision Minds"
+                    className="h-10"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                      if (fallback) fallback.style.display = "flex";
+                    }}
+                  />
+                  <div
+                    className="text-2xl font-bold text-gray-800"
+                    style={{ display: "none" }}
+                  >
+                    Decision Minds
+                  </div>
                 </div>
                 <p className="text-gray-600 text-base leading-relaxed max-w-md">Revolutionary AI-powered platform for intelligent decision making.</p>
               </div>
