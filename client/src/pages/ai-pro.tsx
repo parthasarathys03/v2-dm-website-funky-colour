@@ -1,7 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import Header from "@/components/Header";
 import { FileText, Triangle, Bot, BarChart3, PieChart, GitBranch, Wrench, Rocket, CheckCircle, Play, AlertTriangle, ArrowRight, TrendingUp, Clock, Shield, AlertCircle } from "lucide-react";
-// Removed recharts import due to component issues
+import { Doughnut } from 'react-chartjs-2';
+import Lottie from 'lottie-react';
+import {
+  Chart as ChartJS,
+  ArcElement,
+  Tooltip,
+  Legend,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title
+} from 'chart.js';
+
+// Register Chart.js components
+ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, PointElement, LineElement, Title);
 
 export default function AIProPage() {
   const [logs, setLogs] = useState([
@@ -89,6 +104,125 @@ export default function AIProPage() {
   const [displayedText, setDisplayedText] = useState('');
   const [charIndex, setCharIndex] = useState(0);
   const [analysisComplete, setAnalysisComplete] = useState(false);
+  const [chartAnimated, setChartAnimated] = useState(false);
+
+  // Chart.js Doughnut Configuration
+  const doughnutData = {
+    labels: ['Critical', 'High', 'Medium', 'Low'],
+    datasets: [{
+      data: [25, 35, 30, 10],
+      backgroundColor: [
+        '#ef4444', // Red for Critical
+        '#f97316', // Orange for High  
+        '#3b82f6', // Blue for Medium
+        '#22c55e'  // Green for Low
+      ],
+      borderColor: [
+        '#dc2626',
+        '#ea580c', 
+        '#2563eb',
+        '#16a34a'
+      ],
+      borderWidth: 2,
+      hoverBackgroundColor: [
+        '#fca5a5',
+        '#fdba74',
+        '#93c5fd',
+        '#86efac'
+      ],
+      cutout: '60%',
+    }]
+  };
+
+  const doughnutOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom' as const,
+        labels: {
+          padding: 20,
+          usePointStyle: true,
+          font: {
+            size: 12
+          }
+        }
+      },
+      tooltip: {
+        callbacks: {
+          label: function(context: any) {
+            const label = context.label || '';
+            const value = context.parsed || 0;
+            const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0);
+            const percentage = ((value / total) * 100).toFixed(1);
+            return `${label}: ${value} errors (${percentage}%)`;
+          }
+        }
+      }
+    },
+    animation: {
+      animateRotate: true,
+      animateScale: true,
+      duration: 2000,
+      easing: 'easeOutQuart' as const,
+      onComplete: () => {
+        setChartAnimated(true);
+      }
+    },
+    elements: {
+      arc: {
+        borderAlign: 'inner' as const
+      }
+    }
+  };
+
+  // Simple error detection animation JSON (inline)
+  const errorDetectionAnimation = {
+    v: "5.7.4",
+    fr: 30,
+    ip: 0,
+    op: 60,
+    w: 100,
+    h: 100,
+    nm: "Error Detection",
+    ddd: 0,
+    assets: [],
+    layers: [
+      {
+        ddd: 0,
+        ind: 1,
+        ty: 1,
+        nm: "Pulse",
+        sr: 1,
+        ks: {
+          o: { a: 1, k: [
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 0, s: [100] },
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 15, s: [50] },
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 30, s: [100] },
+            { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] }, t: 45, s: [30] },
+            { t: 59, s: [100] }
+          ] },
+          r: { a: 0, k: 0 },
+          p: { a: 0, k: [50, 50, 0] },
+          a: { a: 0, k: [0, 0, 0] },
+          s: { a: 1, k: [
+            { i: { x: [0.833, 0.833, 0.833], y: [0.833, 0.833, 0.833] }, o: { x: [0.167, 0.167, 0.167], y: [0.167, 0.167, 0.167] }, t: 0, s: [80, 80, 100] },
+            { i: { x: [0.833, 0.833, 0.833], y: [0.833, 0.833, 0.833] }, o: { x: [0.167, 0.167, 0.167], y: [0.167, 0.167, 0.167] }, t: 30, s: [120, 120, 100] },
+            { t: 59, s: [80, 80, 100] }
+          ] }
+        },
+        ao: 0,
+        sw: 100,
+        sh: 100,
+        sc: "#ef4444",
+        ip: 0,
+        op: 60,
+        st: 0,
+        bm: 0
+      }
+    ],
+    markers: []
+  };
 
   const workflowData = [
     { month: 'Jan', value: 120, height: '60%' },
@@ -411,100 +545,92 @@ export default function AIProPage() {
 
               {/* Error Severity Distribution */}
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
-                <div className="flex items-center mb-6">
-                  <div className="w-6 h-6 bg-blue-100 rounded flex items-center justify-center mr-3">
-                    <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-800">Error Severity Distribution</h3>
-                </div>
-                
-                {/* Donut Chart */}
-                <div className="flex flex-col items-center">
-                  <div className="w-48 h-48 mb-6 relative">
-                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                      {/* Background circle */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="35"
-                        fill="none"
-                        stroke="#f3f4f6"
-                        strokeWidth="10"
-                      />
-                      
-                      {/* Critical - Red - 25% */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="35"
-                        fill="none"
-                        stroke="#ef4444"
-                        strokeWidth="10"
-                        strokeDasharray="54.9 219.6"
-                        strokeDashoffset="0"
-                        className="transition-all duration-300"
-                      />
-                      
-                      {/* High - Orange - 30% */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="35"
-                        fill="none"
-                        stroke="#f97316"
-                        strokeWidth="10"
-                        strokeDasharray="65.9 219.6"
-                        strokeDashoffset="-54.9"
-                        className="transition-all duration-300"
-                      />
-                      
-                      {/* Medium - Blue - 35% */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="35"
-                        fill="none"
-                        stroke="#3b82f6"
-                        strokeWidth="10"
-                        strokeDasharray="76.9 219.6"
-                        strokeDashoffset="-120.8"
-                        className="transition-all duration-300"
-                      />
-                      
-                      {/* Low - Green - 10% */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="35"
-                        fill="none"
-                        stroke="#22c55e"
-                        strokeWidth="10"
-                        strokeDasharray="21.9 219.6"
-                        strokeDashoffset="-197.7"
-                        className="transition-all duration-300"
-                      />
-                    </svg>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center">
+                    <div className="w-6 h-6 bg-blue-100 rounded flex items-center justify-center mr-3">
+                      <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-800">Error Severity Distribution</h3>
                   </div>
                   
-                  {/* Legend */}
-                  <div className="flex flex-wrap justify-center gap-4">
-                    <div className="flex items-center">
-                      <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
-                      <span className="text-sm text-gray-600">Critical</span>
+                  {/* Lottie Animation for Error Detection */}
+                  <div className="w-8 h-8">
+                    <Lottie 
+                      animationData={errorDetectionAnimation}
+                      loop={true}
+                      className="w-full h-full"
+                    />
+                  </div>
+                </div>
+                
+                {/* Chart.js Doughnut Chart */}
+                <div className="relative">
+                  <div className="w-full h-80 flex items-center justify-center">
+                    <div className="w-72 h-72 relative">
+                      <Doughnut 
+                        data={doughnutData} 
+                        options={doughnutOptions}
+                        className="transition-all duration-1000"
+                      />
+                      
+                      {/* Center Statistics */}
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div className="text-center">
+                          <div className="text-3xl font-bold text-gray-800 mb-1">100</div>
+                          <div className="text-sm text-gray-600">Total Errors</div>
+                          <div className="w-16 h-0.5 bg-blue-500 mx-auto mt-2"></div>
+                          {chartAnimated && (
+                            <div className="text-xs text-green-600 mt-2 animate-fade-in">
+                              ✓ Analysis Complete
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center">
-                      <div className="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
-                      <span className="text-sm text-gray-600">High</span>
+                  </div>
+
+                  {/* Real-time Error Stats */}
+                  <div className="mt-6 grid grid-cols-2 gap-4">
+                    <div className="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg border border-red-200">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-2xl font-bold text-red-800">25</div>
+                          <div className="text-sm text-red-600">Critical Issues</div>
+                        </div>
+                        <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                      </div>
                     </div>
-                    <div className="flex items-center">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
-                      <span className="text-sm text-gray-600">Medium</span>
+                    
+                    <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-4 rounded-lg border border-orange-200">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-2xl font-bold text-orange-800">35</div>
+                          <div className="text-sm text-orange-600">High Priority</div>
+                        </div>
+                        <div className="w-3 h-3 bg-orange-500 rounded-full animate-pulse delay-100"></div>
+                      </div>
                     </div>
-                    <div className="flex items-center">
-                      <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-                      <span className="text-sm text-gray-600">Low</span>
+                    
+                    <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg border border-blue-200">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-2xl font-bold text-blue-800">30</div>
+                          <div className="text-sm text-blue-600">Medium Issues</div>
+                        </div>
+                        <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse delay-200"></div>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border border-green-200">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-2xl font-bold text-green-800">10</div>
+                          <div className="text-sm text-green-600">Low Priority</div>
+                        </div>
+                        <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse delay-300"></div>
+                      </div>
                     </div>
                   </div>
                 </div>
