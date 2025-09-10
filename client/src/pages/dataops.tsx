@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Header from '@/components/Header';
-import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown, FileText, Settings } from 'lucide-react';
+import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown, FileText, Settings, Eye, Search, ShieldCheck, Lock } from 'lucide-react';
 
 const DataOpsPage = () => {
   const [isEngagementOpen, setIsEngagementOpen] = useState(true);
@@ -320,6 +320,134 @@ const DataOpsPage = () => {
                   alt="DataOps Approach - Professional infinity loop diagram showing the continuous flow from data sources through development, build, manage environments, deploy, release, and monitor phases to final outputs"
                   className="w-full max-w-4xl h-auto"
                 />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Multi-Layered Cybersecurity Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                A Multi-Layered Approach to Cybersecurity for DataOps as a Service
+              </h2>
+              <p className="text-lg text-gray-600 max-w-4xl mx-auto">
+                Think of your security not as a single wall, but as a series of protective layers. If one layer is breached, the next is there to stop the attack.
+              </p>
+            </div>
+            
+            {/* Security Layers Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Layer 1: Platform & Infrastructure Security */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-start mb-4">
+                  <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mr-4">
+                    <Shield className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-bold">
+                    1
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Platform & Infrastructure Security
+                </h3>
+                <p className="text-gray-600">
+                  Protects the cloud foundation with secure configurations and firewalls.
+                </p>
+              </div>
+
+              {/* Layer 2: Data Security & Governance */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-start mb-4">
+                  <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mr-4">
+                    <Database className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-bold">
+                    2
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Data Security & Governance
+                </h3>
+                <p className="text-gray-600">
+                  Keeps your data safe with encryption, masking, and strict access controls.
+                </p>
+              </div>
+
+              {/* Layer 3: Application & Pipeline Security */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-start mb-4">
+                  <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mr-4">
+                    <Lock className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-bold">
+                    3
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Application & Pipeline Security
+                </h3>
+                <p className="text-gray-600">
+                  Ensures your workflows are safe through secure coding and pipeline monitoring.
+                </p>
+              </div>
+
+              {/* Layer 4: Identity & Access Management */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-start mb-4">
+                  <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mr-4">
+                    <Eye className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-bold">
+                    4
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Identity & Access Management
+                </h3>
+                <p className="text-gray-600">
+                  Only the right people and systems get access, secured with MFA and SSO.
+                </p>
+              </div>
+
+              {/* Layer 5: Monitoring & Response */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-start mb-4">
+                  <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mr-4">
+                    <Search className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-bold">
+                    5
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Monitoring & Response
+                </h3>
+                <p className="text-gray-600">
+                  Detects suspicious activity and responds instantly to threats.
+                </p>
+              </div>
+
+              {/* Layer 6: Compliance & Trust */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-start mb-4">
+                  <div className="flex items-center justify-center w-12 h-12 bg-blue-100 rounded-lg mr-4">
+                    <ShieldCheck className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div className="flex items-center justify-center w-8 h-8 bg-blue-600 text-white rounded-full text-sm font-bold">
+                    6
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Compliance & Trust
+                </h3>
+                <p className="text-gray-600">
+                  Independent certifications and audits that prove your systems are secure.
+                </p>
               </div>
             </div>
           </div>
