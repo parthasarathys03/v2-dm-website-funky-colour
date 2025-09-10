@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '@/components/Header';
-import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle } from 'lucide-react';
+import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown } from 'lucide-react';
 
 const DataOpsPage = () => {
+  const [isEngagementOpen, setIsEngagementOpen] = useState(true);
+
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -46,6 +48,69 @@ const DataOpsPage = () => {
             <div className="mt-16">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">Operating Model</h3>
               <div className="w-16 h-1 bg-blue-600 mx-auto mb-8"></div>
+              
+              {/* Engagement Structure Dropdown */}
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
+                  {/* Header */}
+                  <button
+                    onClick={() => setIsEngagementOpen(!isEngagementOpen)}
+                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center">
+                      <Clock className="w-5 h-5 text-blue-600 mr-3" />
+                      <h4 className="text-lg font-semibold text-gray-900">Engagement Structure</h4>
+                    </div>
+                    {isEngagementOpen ? (
+                      <ChevronUp className="w-5 h-5 text-blue-600" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-blue-600" />
+                    )}
+                  </button>
+                  
+                  {/* Content */}
+                  {isEngagementOpen && (
+                    <div className="px-6 pb-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {/* 24x7 Global Coverage */}
+                        <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                          <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h5 className="font-medium text-gray-900 mb-1">24x7 Global Coverage</h5>
+                          </div>
+                        </div>
+                        
+                        {/* Flexible Engagements */}
+                        <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                          <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h5 className="font-medium text-gray-900 mb-1">Flexible Engagements</h5>
+                            <p className="text-sm text-gray-600">(L1–L3, shared, or dedicated pods)</p>
+                          </div>
+                        </div>
+                        
+                        {/* Seamless Integration */}
+                        <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                          <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h5 className="font-medium text-gray-900 mb-1">Seamless Integration</h5>
+                            <p className="text-sm text-gray-600">(Slack, Teams, Jira, ServiceNow)</p>
+                          </div>
+                        </div>
+                        
+                        {/* Defined SLAs */}
+                        <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                          <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                          <div>
+                            <h5 className="font-medium text-gray-900 mb-1">Defined SLAs</h5>
+                            <p className="text-sm text-gray-600">(uptime, resolution, proactive reporting)</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
