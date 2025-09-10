@@ -897,7 +897,6 @@ export default function NudgeLandingPage() {
               </div>
               <Button 
                 className="bg-orange-600 text-white px-6 py-3 hover:bg-orange-700 transition-colors mt-auto"
-                onClick={() => window.open('https://dataops-dmx.replit.app', '_blank')}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
