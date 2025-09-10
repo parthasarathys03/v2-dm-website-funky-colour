@@ -117,9 +117,6 @@ export default function NudgeLandingPage() {
                     <span>AI Insights Active</span>
                   </div>
                 </div>
-                <div className="text-xs text-gray-500 font-mono">
-                  SUCCESS4 v3.2.1
-                </div>
               </div>
             </div>
           </div>
