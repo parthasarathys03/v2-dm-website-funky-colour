@@ -23,10 +23,12 @@ import dashboardImage from "@assets/dashboard-original.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 
 export default function NudgeLandingPage() {
+  const navigate = useNavigate();
+  
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -895,7 +897,7 @@ export default function NudgeLandingPage() {
               </div>
               <Button 
                 className="bg-orange-600 text-white px-6 py-3 hover:bg-orange-700 transition-colors mt-auto"
-                onClick={() => window.location.href = '/dataops'}
+                onClick={() => navigate('/dataops')}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
