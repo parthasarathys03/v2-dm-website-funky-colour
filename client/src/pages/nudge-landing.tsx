@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import success4Logo from "@assets/success4-logo.png";
 import finstraLogo from "@assets/finstra-logo.png";
-import dashboardImage from "@assets/dashboard-original.png";
+import dashboardImage from "@assets/screencapture-migratex-decisionminds-analyse-2025-09-10-17_36_45_1757506134297.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -88,7 +88,7 @@ export default function NudgeLandingPage() {
               <div className="relative overflow-hidden rounded-xl">
                 <img 
                   src={dashboardImage} 
-                  alt="SUCCESS4 Analytics Dashboard"
+                  alt="MigrateX Enterprise AI Translation Platform"
                   className="w-full h-auto transition-transform duration-500 group-hover:scale-105 rounded-xl shadow-lg"
                 />
                 
