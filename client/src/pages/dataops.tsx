@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import Header from '@/components/Header';
-import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown, FileText } from 'lucide-react';
+import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown, FileText, Settings } from 'lucide-react';
 
 const DataOpsPage = () => {
   const [isEngagementOpen, setIsEngagementOpen] = useState(true);
   const [isSupportOpen, setIsSupportOpen] = useState(true);
+  const [isOperatingOpen, setIsOperatingOpen] = useState(true);
 
   return (
     <div className="min-h-screen bg-white">
@@ -210,6 +211,80 @@ const DataOpsPage = () => {
                             <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
                             <div>
                               <h5 className="font-medium text-gray-900">User Support & Training</h5>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              {/* Operating Practices Dropdown */}
+              <div className="max-w-4xl mx-auto mt-6">
+                <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
+                  {/* Header */}
+                  <button
+                    onClick={() => setIsOperatingOpen(!isOperatingOpen)}
+                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center">
+                      <Settings className="w-5 h-5 text-blue-600 mr-3" />
+                      <h4 className="text-lg font-semibold text-gray-900">Operating Practices</h4>
+                    </div>
+                    {isOperatingOpen ? (
+                      <ChevronUp className="w-5 h-5 text-blue-600" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-blue-600" />
+                    )}
+                  </button>
+                  
+                  {/* Content */}
+                  {isOperatingOpen && (
+                    <div className="px-6 pb-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {/* Left Column */}
+                        <div className="space-y-4">
+                          {/* Follow-the-Sun Support */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Follow-the-Sun Support</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Standardized Playbooks */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Standardized Playbooks</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Client SLA Dashboards */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Client SLA Dashboards</h5>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Right Column */}
+                        <div className="space-y-4">
+                          {/* Automation-First Monitoring & Healing */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Automation-First Monitoring & Healing</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Continuous Training */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Continuous Training</h5>
                             </div>
                           </div>
                         </div>
