@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import Header from '@/components/Header';
-import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown } from 'lucide-react';
+import { Database, Cloud, BarChart3, Shield, Users, ArrowRight, CheckCircle, Clock, ChevronUp, ChevronDown, FileText } from 'lucide-react';
 
 const DataOpsPage = () => {
   const [isEngagementOpen, setIsEngagementOpen] = useState(true);
+  const [isSupportOpen, setIsSupportOpen] = useState(true);
 
   return (
     <div className="min-h-screen bg-white">
@@ -104,6 +105,112 @@ const DataOpsPage = () => {
                           <div>
                             <h5 className="font-medium text-gray-900 mb-1">Defined SLAs</h5>
                             <p className="text-sm text-gray-600">(uptime, resolution, proactive reporting)</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              {/* Support & Ownership Areas Dropdown */}
+              <div className="max-w-4xl mx-auto mt-6">
+                <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
+                  {/* Header */}
+                  <button
+                    onClick={() => setIsSupportOpen(!isSupportOpen)}
+                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center">
+                      <FileText className="w-5 h-5 text-blue-600 mr-3" />
+                      <h4 className="text-lg font-semibold text-gray-900">Support & Ownership Areas</h4>
+                    </div>
+                    {isSupportOpen ? (
+                      <ChevronUp className="w-5 h-5 text-blue-600" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5 text-blue-600" />
+                    )}
+                  </button>
+                  
+                  {/* Content */}
+                  {isSupportOpen && (
+                    <div className="px-6 pb-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {/* Left Column */}
+                        <div className="space-y-4">
+                          {/* Monitoring & Incident Management */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Monitoring & Incident Management</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Batch & Workflow Management */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Batch & Workflow Management</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Pipeline Reliability & Recovery */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Pipeline Reliability & Recovery</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Security & Compliance */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Security & Compliance</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Documentation & Reporting */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Documentation & Reporting</h5>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* Right Column */}
+                        <div className="space-y-4">
+                          {/* Change Management */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Change Management</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Performance & Cost Optimization */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Performance & Cost Optimization</h5>
+                            </div>
+                          </div>
+                          
+                          {/* Data Quality & Governance */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">Data Quality & Governance</h5>
+                            </div>
+                          </div>
+                          
+                          {/* User Support & Training */}
+                          <div className="bg-gray-50 rounded-lg p-4 flex items-start">
+                            <CheckCircle className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" />
+                            <div>
+                              <h5 className="font-medium text-gray-900">User Support & Training</h5>
+                            </div>
                           </div>
                         </div>
                       </div>
