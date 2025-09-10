@@ -298,6 +298,123 @@ const DataOpsPage = () => {
         </div>
       </section>
 
+      {/* DataOps Full-Cycle Approach Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            {/* Header */}
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                DataOps by Decision Minds: A Full-Cycle Approach
+              </h2>
+              <p className="text-lg text-gray-600">
+                Delivering scalable and agile DataOps solutions across the entire lifecycle
+              </p>
+            </div>
+            
+            {/* DataOps Approach Diagram */}
+            <div className="bg-white rounded-2xl p-8 shadow-lg">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-gray-900">DataOps Approach</h3>
+              </div>
+              
+              <div className="relative flex items-center justify-center min-h-[400px]">
+                {/* Data Sources - Left Side */}
+                <div className="absolute left-0 top-1/2 transform -translate-y-1/2 space-y-6">
+                  <div className="text-center">
+                    <div className="text-xs font-semibold text-gray-700 mb-4">DATA SOURCES</div>
+                    <div className="space-y-4">
+                      <div className="flex flex-col items-center">
+                        <Database className="w-8 h-8 text-gray-700 mb-2" />
+                        <span className="text-xs font-medium text-gray-700">BIG DATA</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <Database className="w-6 h-6 text-gray-700 mb-2" />
+                        <span className="text-xs font-medium text-gray-700">RDBMS</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <Cloud className="w-6 h-6 text-gray-700 mb-2" />
+                        <span className="text-xs font-medium text-gray-700">CLOUD</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 border-2 border-gray-700 rounded mb-2 flex items-center justify-center">
+                          <div className="grid grid-cols-2 gap-0.5">
+                            <div className="w-1 h-1 bg-gray-700"></div>
+                            <div className="w-1 h-1 bg-gray-700"></div>
+                            <div className="w-1 h-1 bg-gray-700"></div>
+                            <div className="w-1 h-1 bg-gray-700"></div>
+                          </div>
+                        </div>
+                        <span className="text-xs font-medium text-gray-700">OOL</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Infinity Loop - Center */}
+                <div className="relative">
+                  {/* Left Circle (Blue) */}
+                  <div className="relative w-48 h-48 rounded-full border-8 border-blue-600 bg-blue-600 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="text-white font-bold text-sm mb-1">DEVELOP</div>
+                      <div className="text-white font-bold text-sm mb-1">BUILD</div>
+                      <div className="text-white font-bold text-xs">MANAGE</div>
+                      <div className="text-white font-bold text-xs">ENVIRONMENTS</div>
+                    </div>
+                  </div>
+                  
+                  {/* Right Circle (Orange) */}
+                  <div className="absolute top-0 left-32 w-48 h-48 rounded-full border-8 border-orange-600 bg-orange-600 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="text-white font-bold text-sm mb-1">DEPLOY</div>
+                      <div className="text-white font-bold text-sm mb-1">RELEASE</div>
+                      <div className="text-white font-bold text-sm">MONITOR</div>
+                    </div>
+                  </div>
+                  
+                  {/* Arrow Flow */}
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                    <ArrowRight className="w-8 h-8 text-cyan-500" />
+                  </div>
+                </div>
+
+                {/* Outputs - Right Side */}
+                <div className="absolute right-0 top-1/2 transform -translate-y-1/2 space-y-6">
+                  <div className="text-center">
+                    <div className="text-xs font-semibold text-gray-700 mb-4">OUTPUTS</div>
+                    <div className="space-y-4">
+                      <div className="flex flex-col items-center">
+                        <BarChart3 className="w-6 h-6 text-gray-700 mb-2" />
+                        <span className="text-xs font-medium text-gray-700">BI/REPORTING</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 text-gray-700 mb-2 flex items-center justify-center">
+                          <div className="w-4 h-4 border-2 border-gray-700 rounded-full flex items-center justify-center">
+                            <div className="w-1 h-1 bg-gray-700 rounded-full"></div>
+                          </div>
+                        </div>
+                        <span className="text-xs font-medium text-gray-700">DATA</span>
+                        <span className="text-xs font-medium text-gray-700">SCIENCE</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <div className="w-6 h-6 border-2 border-gray-700 rounded mb-2"></div>
+                        <span className="text-xs font-medium text-gray-700">BUSINESS</span>
+                        <span className="text-xs font-medium text-gray-700">PROCESS</span>
+                      </div>
+                      <div className="flex flex-col items-center">
+                        <Database className="w-6 h-6 text-gray-700 mb-2" />
+                        <span className="text-xs font-medium text-gray-700">DATA</span>
+                        <span className="text-xs font-medium text-gray-700">WAREHOUSE</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Industries We Serve */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-6">
