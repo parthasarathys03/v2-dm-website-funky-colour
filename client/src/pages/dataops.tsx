@@ -30,6 +30,27 @@ const DataOpsPage = () => {
         </div>
       </section>
 
+      {/* Comprehensive DataOps Support Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+              Comprehensive DataOps Support for Modern Enterprises
+            </h2>
+            <p className="text-lg text-gray-600 mb-12 leading-relaxed">
+              Our DataOps Support offering ensures seamless operations across platforms, pipelines, 
+              governance, and analytics, backed by a robust offshore delivery model.
+            </p>
+            
+            {/* Operating Model Subsection */}
+            <div className="mt-16">
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Operating Model</h3>
+              <div className="w-16 h-1 bg-blue-600 mx-auto mb-8"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Industries We Serve */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-6">
