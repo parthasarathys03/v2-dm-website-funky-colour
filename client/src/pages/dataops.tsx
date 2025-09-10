@@ -345,7 +345,7 @@ const DataOpsPage = () => {
                             <div className="w-1 h-1 bg-gray-700"></div>
                           </div>
                         </div>
-                        <span className="text-xs font-medium text-gray-700">OOL</span>
+                        <span className="text-xs font-medium text-gray-700">OQL</span>
                       </div>
                     </div>
                   </div>
@@ -354,28 +354,58 @@ const DataOpsPage = () => {
                 {/* Infinity Loop - Center */}
                 <div className="relative">
                   {/* Left Circle (Blue) */}
-                  <div className="relative w-48 h-48 rounded-full border-8 border-blue-600 bg-blue-600 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-white font-bold text-sm mb-1">DEVELOP</div>
-                      <div className="text-white font-bold text-sm mb-1">BUILD</div>
-                      <div className="text-white font-bold text-xs">MANAGE</div>
-                      <div className="text-white font-bold text-xs">ENVIRONMENTS</div>
+                  <div className="relative w-56 h-56 rounded-full bg-blue-600 flex items-center justify-center overflow-hidden">
+                    {/* Inner white circle */}
+                    <div className="absolute w-24 h-24 bg-white rounded-full"></div>
+                    
+                    {/* Text sections */}
+                    <div className="absolute top-8 left-1/2 transform -translate-x-1/2 text-white font-bold text-sm">
+                      DEVELOP
+                    </div>
+                    <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white font-bold text-sm">
+                      BUILD
+                    </div>
+                    <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white font-bold text-xs text-center">
+                      <div>MANAGE</div>
+                      <div>ENVIRONMENTS</div>
                     </div>
                   </div>
                   
-                  {/* Right Circle (Orange) */}
-                  <div className="absolute top-0 left-32 w-48 h-48 rounded-full border-8 border-orange-600 bg-orange-600 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-white font-bold text-sm mb-1">DEPLOY</div>
-                      <div className="text-white font-bold text-sm mb-1">RELEASE</div>
-                      <div className="text-white font-bold text-sm">MONITOR</div>
+                  {/* Right Circle (Orange) overlapping */}
+                  <div className="absolute top-0 left-28 w-56 h-56 rounded-full bg-orange-600 flex items-center justify-center overflow-hidden">
+                    {/* Inner white circle */}
+                    <div className="absolute w-24 h-24 bg-white rounded-full"></div>
+                    
+                    {/* Text sections */}
+                    <div className="absolute top-8 left-1/2 transform -translate-x-1/2 text-white font-bold text-sm">
+                      DEPLOY
+                    </div>
+                    <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white font-bold text-sm">
+                      MONITOR
+                    </div>
+                    <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white font-bold text-sm">
+                      RELEASE
                     </div>
                   </div>
                   
-                  {/* Arrow Flow */}
+                  {/* Central overlap area - blend */}
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16">
+                    <div className="w-full h-full bg-gradient-to-r from-blue-600 to-orange-600 rounded-full opacity-80"></div>
+                  </div>
+                  
+                  {/* Data Flow Arrows */}
+                  <div className="absolute top-1/2 left-8 transform -translate-y-1/2">
+                    <ArrowRight className="w-6 h-6 text-cyan-400" />
+                  </div>
                   <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <ArrowRight className="w-8 h-8 text-cyan-500" />
+                    <ArrowRight className="w-8 h-8 text-cyan-400" />
                   </div>
+                  <div className="absolute top-1/2 right-8 transform -translate-y-1/2">
+                    <ArrowRight className="w-6 h-6 text-cyan-400" />
+                  </div>
+                  
+                  {/* Horizontal cyan flow line */}
+                  <div className="absolute top-1/2 left-0 right-0 h-2 bg-cyan-400 transform -translate-y-1/2 opacity-80"></div>
                 </div>
 
                 {/* Outputs - Right Side */}
