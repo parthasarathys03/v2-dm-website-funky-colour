@@ -298,34 +298,6 @@ const DataOpsPage = () => {
         </div>
       </section>
 
-      {/* DataOps Full-Cycle Approach Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            {/* Header */}
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                DataOps by Decision Minds: A Full-Cycle Approach
-              </h2>
-              <p className="text-lg text-gray-600">
-                Delivering scalable and agile DataOps solutions across the entire lifecycle
-              </p>
-            </div>
-            
-            {/* DataOps Approach Diagram */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg">
-              <div className="flex justify-center">
-                <img 
-                  src="/attached_assets/generated_images/DataOps_Approach_Infinity_Diagram_59cee76a.png" 
-                  alt="DataOps Approach - Professional infinity loop diagram showing the continuous flow from data sources through development, build, manage environments, deploy, release, and monitor phases to final outputs"
-                  className="w-full max-w-4xl h-auto"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Multi-Layered Cybersecurity Section */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-6">
@@ -459,225 +431,64 @@ const DataOpsPage = () => {
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Industries We Serve</h2>
-            <p className="text-lg text-gray-600">Delivering specialized DataOps solutions across diverse sectors</p>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Our DataOps solutions are tailored for diverse industry needs, ensuring scalability and compliance across sectors.
+            </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Financial Services */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
-                <BarChart3 className="w-8 h-8 text-blue-600" />
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            <div className="bg-white rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <Shield className="w-6 h-6 text-blue-600" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Financial Services</h3>
-              <p className="text-gray-600">Risk management, regulatory compliance, and real-time analytics for BFSI organizations.</p>
+              <h3 className="font-semibold text-gray-900">Financial</h3>
             </div>
 
-            {/* Healthcare */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6">
-                <Shield className="w-8 h-8 text-green-600" />
+            <div className="bg-white rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <Database className="w-6 h-6 text-purple-600" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Healthcare</h3>
-              <p className="text-gray-600">HIPAA-compliant data platforms and patient analytics solutions.</p>
+              <h3 className="font-semibold text-gray-900">Technology</h3>
             </div>
 
-            {/* Manufacturing */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
-                <Database className="w-8 h-8 text-purple-600" />
+            <div className="bg-white rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <Settings className="w-6 h-6 text-green-600" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Manufacturing</h3>
-              <p className="text-gray-600">IoT data integration and predictive maintenance analytics.</p>
+              <h3 className="font-semibold text-gray-900">Manufacturing</h3>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <BarChart3 className="w-6 h-6 text-orange-600" />
+              </div>
+              <h3 className="font-semibold text-gray-900">Healthcare</h3>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Offerings */}
-      <section className="py-16 bg-white">
+      {/* Contact Section */}
+      <section className="py-16 bg-blue-900 text-white">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our DataOps Offerings</h2>
-            <p className="text-lg text-gray-600">Comprehensive data solutions from infrastructure to insights</p>
-          </div>
-          
-          <div className="space-y-16">
-            {/* Data Infrastructure & Cloud */}
-            <div className="flex flex-col lg:flex-row items-center gap-12">
-              <div className="lg:w-1/2">
-                <div className="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center mb-6">
-                  <Cloud className="w-8 h-8 text-orange-600" />
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">Data Infrastructure & Cloud</h3>
-                <p className="text-lg text-gray-600 mb-6">
-                  Scalable cloud-native data platforms with automated provisioning, 
-                  multi-cloud support, and enterprise-grade security.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Cloud migration and modernization
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Infrastructure as Code (IaC)
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Auto-scaling and cost optimization
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:w-1/2">
-                <div className="bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl p-8 h-80 flex items-center justify-center">
-                  <div className="text-center">
-                    <Cloud className="w-24 h-24 text-orange-600 mx-auto mb-4" />
-                    <p className="text-orange-800 font-semibold">Cloud Infrastructure Visualization</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Data Pipelines / Integration / ETL */}
-            <div className="flex flex-col lg:flex-row-reverse items-center gap-12">
-              <div className="lg:w-1/2">
-                <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
-                  <Database className="w-8 h-8 text-blue-600" />
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">Data Pipelines / Integration / ETL</h3>
-                <p className="text-lg text-gray-600 mb-6">
-                  Real-time and batch data processing with automated orchestration, 
-                  monitoring, and error handling capabilities.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Real-time streaming pipelines
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Data quality and validation
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Legacy system integration
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:w-1/2">
-                <div className="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-8 h-80 flex items-center justify-center">
-                  <div className="text-center">
-                    <Database className="w-24 h-24 text-blue-600 mx-auto mb-4" />
-                    <p className="text-blue-800 font-semibold">Data Pipeline Architecture</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Data Visualization & BI */}
-            <div className="flex flex-col lg:flex-row items-center gap-12">
-              <div className="lg:w-1/2">
-                <div className="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
-                  <BarChart3 className="w-8 h-8 text-purple-600" />
-                </div>
-                <h3 className="text-3xl font-bold text-gray-900 mb-4">Data Visualization & BI</h3>
-                <p className="text-lg text-gray-600 mb-6">
-                  Interactive dashboards and self-service analytics with embedded AI 
-                  for predictive insights and automated reporting.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Interactive dashboards
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Self-service analytics
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <CheckCircle className="w-5 h-5 text-green-600 mr-3" />
-                    Automated reporting
-                  </li>
-                </ul>
-              </div>
-              <div className="lg:w-1/2">
-                <div className="bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-8 h-80 flex items-center justify-center">
-                  <div className="text-center">
-                    <BarChart3 className="w-24 h-24 text-purple-600 mx-auto mb-4" />
-                    <p className="text-purple-800 font-semibold">Analytics Dashboard</p>
-                  </div>
-                </div>
-              </div>
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl font-bold mb-6">
+              Ready to Transform Your Data Operations?
+            </h2>
+            <p className="text-xl mb-8 text-blue-100">
+              Let's discuss how our DataOps-as-a-Service can drive your business forward.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-orange-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                Schedule a Consultation
+              </button>
+              <button className="border-2 border-blue-300 text-blue-100 px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                Download Our Brochure
+              </button>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Why Choose Us */}
-      <section className="py-16 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Choose Decision Minds</h2>
-            <p className="text-lg text-gray-600">Proven expertise in enterprise data transformation</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-orange-600 mb-2">500+</div>
-              <div className="text-gray-600">Data Projects Delivered</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-blue-600 mb-2">95%</div>
-              <div className="text-gray-600">Client Satisfaction Rate</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-green-600 mb-2">50+</div>
-              <div className="text-gray-600">Enterprise Clients</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-purple-600 mb-2">24/7</div>
-              <div className="text-gray-600">Support & Monitoring</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-16 bg-gradient-to-r from-orange-600 to-orange-700 text-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-4">Ready to Transform Your DataOps Journey?</h2>
-          <p className="text-xl mb-8 text-orange-100">
-            Let's discuss how Decision Minds can accelerate your data transformation initiatives.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-orange-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
-              Schedule Consultation
-            </button>
-            <button className="border-2 border-orange-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-orange-600 transition-colors">
-              View Case Studies
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 bg-gray-900 text-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center">
-            <h3 className="text-2xl font-bold mb-4">Decision Minds</h3>
-            <p className="text-gray-400 mb-6">Empowering enterprises with intelligent data solutions</p>
-            <div className="flex justify-center space-x-8">
-              <a href="/" className="text-gray-400 hover:text-white transition-colors">Home</a>
-              <a href="#offerings" className="text-gray-400 hover:text-white transition-colors">Offerings</a>
-              <a href="#why-us" className="text-gray-400 hover:text-white transition-colors">Why Us</a>
-              <a href="#contact" className="text-gray-400 hover:text-white transition-colors">Contact</a>
-            </div>
-            <div className="mt-8 pt-8 border-t border-gray-800">
-              <p className="text-gray-400">&copy; 2025 Decision Minds. All rights reserved.</p>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
