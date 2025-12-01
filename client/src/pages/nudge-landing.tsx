@@ -28,6 +28,7 @@ import askiqLogo from "@assets/image_1764593209285.png";
 import strataLogo from "@assets/image_1764593589097.png";
 import sentraImage from "@assets/image_1764594037292.png";
 import databricksImage from "@assets/image_1764594708873.png";
+import sentraLogo from "@assets/image_1764594875770.png";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -809,9 +810,7 @@ export default function NudgeLandingPage() {
             <div className="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-teal-200 to-teal-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
-                <h3 className="text-2xl font-bold text-black">
-                  Sentra
-                </h3>
+                <img src={sentraLogo} alt="Sentra" className="h-12 object-contain" />
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 Intelligent incident management platform with AI-powered alerting,
