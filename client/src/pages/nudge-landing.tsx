@@ -23,6 +23,8 @@ import dashboardImage from "@assets/image_1764592020526.png";
 import gofundmeLogo from "@assets/image_1764591904038.png";
 import informaticaLogo from "@assets/image_1764591920259.png";
 import metaLogo from "@assets/image_1764591946229.png";
+import synapseLogo from "@assets/image_1764593184960.png";
+import askiqLogo from "@assets/image_1764593209285.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -717,12 +719,7 @@ export default function NudgeLandingPage() {
             <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-purple-200 to-purple-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-purple-700 rounded-lg flex items-center justify-center mr-4">
-                  <Server className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-black">
-                  Synapse
-                </h3>
+                <img src={synapseLogo} alt="Synapse" className="h-12 object-contain" />
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 End-to-end platform for ML model optimization, deployment, and
@@ -752,12 +749,7 @@ export default function NudgeLandingPage() {
             <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-orange-200 to-orange-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-600 to-orange-700 rounded-lg flex items-center justify-center mr-4">
-                  <Eye className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-black">
-                  AskIQ & Data Visualization
-                </h3>
+                <img src={askiqLogo} alt="AskIQ" className="h-12 object-contain" />
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 Transform raw data into compelling visual stories with dynamic
