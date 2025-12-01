@@ -1097,13 +1097,13 @@ export default function NudgeLandingPage() {
             </p>
             <div className="flex justify-center items-center space-x-12">
               <div className="px-6 py-3">
-                <img src={gofundmeLogo} alt="GoFundMe" className="h-16 object-contain" />
+                <img src={gofundmeLogo} alt="GoFundMe" className="h-16 object-contain mix-blend-multiply" />
               </div>
               <div className="px-6 py-3">
-                <img src={informaticaLogo} alt="Informatica" className="h-16 object-contain" />
+                <img src={informaticaLogo} alt="Informatica" className="h-16 object-contain mix-blend-multiply" />
               </div>
               <div className="px-6 py-3">
-                <img src={metaLogo} alt="Meta" className="h-16 object-contain" />
+                <img src={metaLogo} alt="Meta" className="h-16 object-contain mix-blend-multiply" />
               </div>
             </div>
           </div>
