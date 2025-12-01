@@ -1096,13 +1096,13 @@ export default function NudgeLandingPage() {
               Trusted by leading companies worldwide
             </p>
             <div className="flex justify-center items-center space-x-12">
-              <div className="bg-white px-6 py-3 rounded-lg">
+              <div className="px-6 py-3">
                 <img src={gofundmeLogo} alt="GoFundMe" className="h-16 object-contain" />
               </div>
-              <div className="bg-white px-6 py-3 rounded-lg">
+              <div className="px-6 py-3">
                 <img src={informaticaLogo} alt="Informatica" className="h-16 object-contain" />
               </div>
-              <div className="bg-white px-6 py-3 rounded-lg">
+              <div className="px-6 py-3">
                 <img src={metaLogo} alt="Meta" className="h-16 object-contain" />
               </div>
             </div>
