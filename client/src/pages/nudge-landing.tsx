@@ -20,6 +20,9 @@ import {
 import success4Logo from "@assets/success4-logo.png";
 import finstraLogo from "@assets/finstra-logo.png";
 import dashboardImage from "@assets/screencapture-migratex-decisionminds-analyse-2025-09-10-17_36_45_1757506134297.png";
+import gofundmeLogo from "@assets/image_1764591904038.png";
+import informaticaLogo from "@assets/image_1764591920259.png";
+import metaLogo from "@assets/image_1764591946229.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -1093,14 +1096,14 @@ export default function NudgeLandingPage() {
               Trusted by leading companies worldwide
             </p>
             <div className="flex justify-center items-center space-x-12">
-              <div className="bg-gray-100 px-6 py-3 rounded-lg">
-                <span className="text-2xl font-bold text-gray-600">GoFundMe</span>
+              <div className="bg-white px-6 py-3 rounded-lg">
+                <img src={gofundmeLogo} alt="GoFundMe" className="h-10 object-contain" />
               </div>
-              <div className="bg-gray-100 px-6 py-3 rounded-lg">
-                <span className="text-2xl font-bold text-gray-600">Informatica</span>
+              <div className="bg-white px-6 py-3 rounded-lg">
+                <img src={informaticaLogo} alt="Informatica" className="h-10 object-contain" />
               </div>
-              <div className="bg-gray-100 px-6 py-3 rounded-lg">
-                <span className="text-2xl font-bold text-gray-600">Meta</span>
+              <div className="bg-white px-6 py-3 rounded-lg">
+                <img src={metaLogo} alt="Meta" className="h-10 object-contain" />
               </div>
             </div>
           </div>
