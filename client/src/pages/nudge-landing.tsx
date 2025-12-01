@@ -29,6 +29,7 @@ import strataLogo from "@assets/image_1764593589097.png";
 import sentraImage from "@assets/image_1764594037292.png";
 import databricksImage from "@assets/image_1764594708873.png";
 import sentraLogo from "@assets/image_1764594875770.png";
+import askiqImage from "@assets/image_1764603005550.png";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -44,6 +45,7 @@ export default function NudgeLandingPage() {
     { src: dashboardImage, alt: "Strata Enterprise AI Translation Platform", label: "Strata" },
     { src: sentraImage, alt: "Sentra Incidents Dashboard", label: "Sentra" },
     { src: databricksImage, alt: "Databricks SQL Converter", label: "Databricks Accelerator" },
+    { src: askiqImage, alt: "AskIQ Data Visualization Platform", label: "AskIQ" },
   ];
 
   useEffect(() => {
