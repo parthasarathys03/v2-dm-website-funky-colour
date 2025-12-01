@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import success4Logo from "@assets/success4-logo.png";
 import finstraLogo from "@assets/finstra-logo.png";
-import dashboardImage from "@assets/screencapture-migratex-decisionminds-analyse-2025-09-10-17_36_45_1757506134297.png";
+import dashboardImage from "@assets/image_1764592020526.png";
 import gofundmeLogo from "@assets/image_1764591904038.png";
 import informaticaLogo from "@assets/image_1764591920259.png";
 import metaLogo from "@assets/image_1764591946229.png";
@@ -1097,13 +1097,13 @@ export default function NudgeLandingPage() {
             </p>
             <div className="flex justify-center items-center space-x-12">
               <div className="bg-white px-6 py-3 rounded-lg">
-                <img src={gofundmeLogo} alt="GoFundMe" className="h-10 object-contain" />
+                <img src={gofundmeLogo} alt="GoFundMe" className="h-16 object-contain" />
               </div>
               <div className="bg-white px-6 py-3 rounded-lg">
-                <img src={informaticaLogo} alt="Informatica" className="h-10 object-contain" />
+                <img src={informaticaLogo} alt="Informatica" className="h-16 object-contain" />
               </div>
               <div className="bg-white px-6 py-3 rounded-lg">
-                <img src={metaLogo} alt="Meta" className="h-10 object-contain" />
+                <img src={metaLogo} alt="Meta" className="h-16 object-contain" />
               </div>
             </div>
           </div>
