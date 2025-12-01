@@ -705,7 +705,7 @@ export default function NudgeLandingPage() {
                   variant="ghost"
                   className="text-black p-0 text-lg font-semibold hover:bg-transparent"
                   onClick={() =>
-                    window.open("https://migratex.decisionminds.com/", "_blank")
+                    window.location.href = "https://strata.decisionminds.com/"
                   }
                 >
                   Learn More →
