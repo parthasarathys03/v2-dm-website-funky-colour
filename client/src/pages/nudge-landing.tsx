@@ -25,6 +25,7 @@ import informaticaLogo from "@assets/image_1764591920259.png";
 import metaLogo from "@assets/image_1764591946229.png";
 import synapseLogo from "@assets/image_1764593184960.png";
 import askiqLogo from "@assets/image_1764593209285.png";
+import strataLogo from "@assets/image_1764593589097.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -652,10 +653,7 @@ export default function NudgeLandingPage() {
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-blue-200 to-blue-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center mr-4">
-                  <ArrowUpDown className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-black">Strata</h3>
+                <img src={strataLogo} alt="Strata" className="h-12 object-contain" />
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 Automated SQL dialect migration accelerator to seamlessly move
