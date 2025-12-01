@@ -643,14 +643,14 @@ export default function NudgeLandingPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {/* MigrateX */}
+            {/* Strata */}
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-blue-200 to-blue-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
                 <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center mr-4">
                   <ArrowUpDown className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-black">MigrateX</h3>
+                <h3 className="text-2xl font-bold text-black">Strata</h3>
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 Automated SQL dialect migration accelerator to seamlessly move
@@ -678,14 +678,14 @@ export default function NudgeLandingPage() {
               </div>
             </div>
 
-            {/* ETL Migration */}
+            {/* Oracle SQL to Databricks SQL Converter */}
             <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-green-200 to-green-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-green-700 rounded-lg flex items-center justify-center mr-4">
                   <RefreshCw className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-black">ETL Migration</h3>
+                <h3 className="text-2xl font-bold text-black">Oracle SQL to Databricks SQL Converter</h3>
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 An end-to-end solution for converting legacy ETL tools like
@@ -710,7 +710,7 @@ export default function NudgeLandingPage() {
               </div>
             </div>
 
-            {/* Model Tuning & Hosting */}
+            {/* Synapse */}
             <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-purple-200 to-purple-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
@@ -718,7 +718,7 @@ export default function NudgeLandingPage() {
                   <Server className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-black">
-                  Model Tuning & Hosting
+                  Synapse
                 </h3>
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
@@ -861,7 +861,7 @@ export default function NudgeLandingPage() {
               </div>
               <Button 
                 className="bg-blue-600 text-white px-6 py-3 hover:bg-blue-700 transition-colors mt-auto"
-                onClick={() => window.location.href = '/ai-pro'}
+                onClick={() => window.location.href = 'https://aiops.decisionminds.com/'}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
@@ -894,7 +894,7 @@ export default function NudgeLandingPage() {
               </div>
               <Button 
                 className="bg-orange-600 text-white px-6 py-3 hover:bg-orange-700 transition-colors mt-auto"
-                onClick={() => window.location.href = 'https://dmxai-solutionsDM-dataops.replit.app'}
+                onClick={() => window.location.href = 'https://aiops.decisionminds.com/'}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
@@ -926,9 +926,7 @@ export default function NudgeLandingPage() {
               </div>
               <Button
                 className="bg-purple-600 text-white px-6 py-3 hover:bg-purple-700 transition-colors mt-auto"
-                onClick={() =>
-                  window.open("https://dmu.decisionminds.com/", "_blank")
-                }
+                onClick={() => window.location.href = 'https://dmu.decisionminds.com/'}
               >
                 <Play className="w-4 h-4 mr-2" />
                 Overview
@@ -1094,12 +1092,16 @@ export default function NudgeLandingPage() {
             <p className="text-gray-600 text-lg mb-8">
               Trusted by leading companies worldwide
             </p>
-            <div className="flex justify-center items-center space-x-12 opacity-60">
-              <div className="text-2xl font-bold text-gray-400">GoFundMe</div>
-              <div className="text-2xl font-bold text-gray-400">
-                Informatica
+            <div className="flex justify-center items-center space-x-12">
+              <div className="bg-gray-100 px-6 py-3 rounded-lg">
+                <span className="text-2xl font-bold text-gray-600">GoFundMe</span>
               </div>
-              <div className="text-2xl font-bold text-gray-400">Meta</div>
+              <div className="bg-gray-100 px-6 py-3 rounded-lg">
+                <span className="text-2xl font-bold text-gray-600">Informatica</span>
+              </div>
+              <div className="bg-gray-100 px-6 py-3 rounded-lg">
+                <span className="text-2xl font-bold text-gray-600">Meta</span>
+              </div>
             </div>
           </div>
         </div>
