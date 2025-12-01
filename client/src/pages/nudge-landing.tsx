@@ -681,14 +681,14 @@ export default function NudgeLandingPage() {
               </div>
             </div>
 
-            {/* Oracle SQL to Databricks SQL Converter */}
+            {/* Databricks Accelerator */}
             <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-green-200 to-green-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
                 <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-green-700 rounded-lg flex items-center justify-center mr-4">
                   <RefreshCw className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-black">Oracle SQL to Databricks SQL Converter</h3>
+                <h3 className="text-2xl font-bold text-black">Databricks Accelerator</h3>
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
                 An end-to-end solution for converting legacy ETL tools like
