@@ -26,7 +26,10 @@ import metaLogo from "@assets/image_1764591946229.png";
 import synapseLogo from "@assets/image_1764593184960.png";
 import askiqLogo from "@assets/image_1764593209285.png";
 import strataLogo from "@assets/image_1764593589097.png";
+import sentraImage from "@assets/image_1764594037292.png";
+import databricksImage from "@assets/image_1764594708873.png";
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link, useNavigate } from "react-router-dom";
@@ -34,6 +37,20 @@ import Header from "@/components/Header";
 
 export default function NudgeLandingPage() {
   const navigate = useNavigate();
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  const carouselImages = [
+    { src: dashboardImage, alt: "Strata Enterprise AI Translation Platform", label: "Strata" },
+    { src: sentraImage, alt: "Sentra Incidents Dashboard", label: "Sentra" },
+    { src: databricksImage, alt: "Databricks SQL Converter", label: "Databricks Accelerator" },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % carouselImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [carouselImages.length]);
   
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -75,7 +92,7 @@ export default function NudgeLandingPage() {
             </Button>
           </div>
 
-          {/* Success4 Dashboard Preview */}
+          {/* Dashboard Preview Carousel */}
           <div className="mt-16 max-w-7xl mx-auto">
             <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 shadow-2xl overflow-hidden relative group border border-gray-200">
               {/* Dashboard Header */}
@@ -86,29 +103,43 @@ export default function NudgeLandingPage() {
                   <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0.4s" }}></div>
                 </div>
                 <div className="text-gray-700 text-sm font-semibold">
-                  Strata
+                  {carouselImages[currentSlide].label}
                 </div>
               </div>
 
-              {/* Dashboard Image with Subtle Animations */}
+              {/* Carousel Images */}
               <div className="relative overflow-hidden rounded-xl">
-                <img 
-                  src={dashboardImage} 
-                  alt="Strata Enterprise AI Translation Platform"
-                  className="w-full h-auto transition-transform duration-500 group-hover:scale-105 rounded-xl shadow-lg"
-                />
+                {carouselImages.map((image, index) => (
+                  <img 
+                    key={index}
+                    src={image.src} 
+                    alt={image.alt}
+                    className={`w-full h-auto rounded-xl shadow-lg transition-all duration-700 ${
+                      index === currentSlide ? 'opacity-100' : 'opacity-0 absolute top-0 left-0'
+                    }`}
+                  />
+                ))}
                 
                 {/* Subtle overlay animations */}
                 <div className="absolute inset-0 pointer-events-none">
-                  {/* Data pulse points */}
                   <div className="absolute top-[20%] left-[15%] w-2 h-2 bg-blue-500 rounded-full animate-ping opacity-70"></div>
                   <div className="absolute top-[35%] left-[25%] w-2 h-2 bg-green-500 rounded-full animate-ping opacity-70" style={{ animationDelay: "0.7s" }}></div>
                   <div className="absolute top-[30%] right-[20%] w-2 h-2 bg-purple-500 rounded-full animate-ping opacity-70" style={{ animationDelay: "1.4s" }}></div>
-                  
-                  
-                  {/* Hover glow effect */}
                   <div className="absolute inset-0 bg-gradient-to-t from-blue-50/20 via-transparent to-purple-50/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
+              </div>
+
+              {/* Carousel Indicators */}
+              <div className="flex justify-center mt-6 space-x-2">
+                {carouselImages.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      index === currentSlide ? 'bg-blue-600 w-8' : 'bg-gray-300 hover:bg-gray-400'
+                    }`}
+                  />
+                ))}
               </div>
 
               {/* Status Bar */}
@@ -774,35 +805,32 @@ export default function NudgeLandingPage() {
               </div>
             </div>
 
-            {/* Agentic AI Workflow Automation */}
+            {/* Sentra */}
             <div className="bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 relative overflow-hidden h-full flex flex-col">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-teal-200 to-teal-300 rounded-bl-full opacity-30"></div>
               <div className="flex items-center mb-6 relative z-10">
-                <div className="w-12 h-12 bg-gradient-to-br from-teal-600 to-teal-700 rounded-lg flex items-center justify-center mr-4">
-                  <Settings className="w-6 h-6 text-white" />
-                </div>
                 <h3 className="text-2xl font-bold text-black">
-                  Agentic AI Workflow Automation (n8n Stack)
+                  Sentra
                 </h3>
               </div>
               <p className="text-gray-600 leading-relaxed mb-6">
-                Agentic AI Autonomous workflows using n8n framework to automate
-                Cloud Compute, Network and Storage Provisioning. Zero - touch
-                employee/customer onboarding.
+                Intelligent incident management platform with AI-powered alerting,
+                noise reduction, and automated incident response for enterprise
+                production environments.
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
                 <span className="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">
-                  AI Automation
+                  Incident Management
                 </span>
                 <span className="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">
-                  n8n Framework
+                  AI Alerting
                 </span>
               </div>
               <div className="mt-auto">
                 <Button
                   variant="ghost"
                   className="text-black p-0 text-lg font-semibold hover:bg-transparent"
-                  onClick={() => window.location.href = '/agentic-ai'}
+                  onClick={() => window.location.href = '/sentra'}
                 >
                   Learn More →
                 </Button>
