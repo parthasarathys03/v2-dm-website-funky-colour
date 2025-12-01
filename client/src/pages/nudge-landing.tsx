@@ -1100,7 +1100,7 @@ export default function NudgeLandingPage() {
                 <img src={gofundmeLogo} alt="GoFundMe" className="h-16 object-contain mix-blend-multiply" />
               </div>
               <div className="px-6 py-3">
-                <img src={informaticaLogo} alt="Informatica" className="h-16 object-contain mix-blend-multiply" />
+                <img src={informaticaLogo} alt="Informatica" className="h-20 object-contain mix-blend-multiply" />
               </div>
               <div className="px-6 py-3">
                 <img src={metaLogo} alt="Meta" className="h-16 object-contain mix-blend-multiply" />
