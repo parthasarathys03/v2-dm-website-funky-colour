@@ -86,7 +86,7 @@ export default function NudgeLandingPage() {
                   <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: "0.4s" }}></div>
                 </div>
                 <div className="text-gray-700 text-sm font-semibold">
-                  MigrateX
+                  Strata
                 </div>
               </div>
 
@@ -94,7 +94,7 @@ export default function NudgeLandingPage() {
               <div className="relative overflow-hidden rounded-xl">
                 <img 
                   src={dashboardImage} 
-                  alt="MigrateX Enterprise AI Translation Platform"
+                  alt="Strata Enterprise AI Translation Platform"
                   className="w-full h-auto transition-transform duration-500 group-hover:scale-105 rounded-xl shadow-lg"
                 />
                 
