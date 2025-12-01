@@ -799,7 +799,7 @@ export default function NudgeLandingPage() {
                 <Button
                   variant="ghost"
                   className="text-black p-0 text-lg font-semibold hover:bg-transparent"
-                  onClick={() => window.location.href = '/askiq'}
+                  onClick={() => window.location.href = 'https://askiq.decisionminds.com'}
                 >
                   Learn More →
                 </Button>
