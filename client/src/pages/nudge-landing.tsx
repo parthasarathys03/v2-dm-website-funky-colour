@@ -978,6 +978,12 @@ export default function NudgeLandingPage() {
                   Compliance Tracking
                 </span>
               </div>
+              <Button
+                className="bg-green-600 text-white px-6 py-3 hover:bg-green-700 transition-colors mt-auto"
+              >
+                <Play className="w-4 h-4 mr-2" />
+                Overview
+              </Button>
             </div>
           </div>
         </div>
