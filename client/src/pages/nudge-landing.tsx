@@ -831,7 +831,7 @@ export default function NudgeLandingPage() {
                 <Button
                   variant="ghost"
                   className="text-black p-0 text-lg font-semibold hover:bg-transparent"
-                  onClick={() => window.location.href = '/sentra'}
+                  onClick={() => window.location.href = 'https://aiops.decisionminds.com/'}
                 >
                   Learn More →
                 </Button>
